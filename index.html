@@ -1,2 +1,879 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NTUT Smart Campus Lab</title><style>body{background:#09182c;color:#edf8ff;font:16px system-ui;margin:auto;max-width:960px;padding:24px}section{background:#132840;border:1px solid #31536b;border-radius:14px;padding:20px;margin:16px 0}h1,h2{color:#67e8f9}label{display:block;margin:12px 0}input[type=range]{width:100%;accent-color:#22d3ee}select,button,input{font:inherit}button,select{padding:9px;background:#20435b;color:white;border:1px solid #67e8f9;border-radius:8px} .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}img{width:100%}small{color:#a9c2d4}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #31536b;text-align:left}</style><h1>NTUT Smart Campus Lab</h1><p>北科大教室配置與人流研究｜V7 互動實驗室</p><p id="status" role="status">尚未載入經核對的 V7 資料。</p><label>匯入成果 JSON <input id="file" type="file" accept=".json"></label><section><h2>01 選擇你的校園目標</h2><div id="weights"></div><p id="normalized"></p><button id="match">尋找最接近的已運算方案</button><p id="matched"></p><label>實際方案 <select id="scenario"></select></label></section><section><h2>02 校園時間機器</h2><label>星期 <select id="day"></select></label><label>時段 <select id="time"></select></label><button id="play">播放時段</button><div class="pair"><div><h3>原配置</h3><div id="before"></div></div><div><h3>新配置</h3><div id="after"></div></div></div><p id="frameNote"></p></section><section><h2>03 數據揭曉</h2><button id="reveal">揭曉比較結果</button><div id="metrics" hidden></div></section><section><h2>04 研究方法與限制</h2><p id="method">待研究組填寫模型假設、資料來源與限制。</p></section><script>
-const $=id=>document.getElementById(id);let data=null,timer=null;const labels=['移動效率','壅塞改善','公平性'];const sliders=labels.map((l,i)=>{let el=document.createElement('label');el.textContent=l;let r=document.createElement('input');r.type='range';r.min=0;r.max=100;r.value=[50,30,20][i];el.append(r);$('weights').append(el);r.oninput=norm;return r});function norm(){let a=sliders.map(x=>+x.value),s=a.reduce((x,y)=>x+y,0);let w=s?a.map(x=>x/s):null;$('normalized').textContent=w?w.map((x,i)=>labels[i]+' '+(x*100).toFixed(1)+'%').join(' ／ '):'請至少設定一個非零權重';return w}norm();function options(el,arr){el.replaceChildren(...arr.map(([v,l])=>new Option(l,v)))}function current(){return data?.scenarios.find(s=>s.id===$('scenario').value)}function days(){options($('day'),[...new Set((current()?.frames||[]).map(f=>f.day))].map(d=>[d,d]));times()}function times(){options($('time'),[...new Set((current()?.frames||[]).filter(f=>f.day===$('day').value).map(f=>f.time))].sort().map(t=>[t,t]));render()}function pic(id,url){let e=$(id);e.replaceChildren();if(!url){e.textContent='此時段無資料';return}if(!/^assets\/[\w./-]+\.(png|jpg|jpeg|webp)$/i.test(url)||url.includes('..')){e.textContent='圖檔路徑不合法';return}let im=new Image();im.alt=id==='before'?'原配置模擬圖':'新配置模擬圖';im.onerror=()=>{e.textContent='圖檔未找到'};im.src=url;e.append(im)}function render(){let s=current(),f=s?.frames.find(f=>f.day===$('day').value&&f.time===$('time').value);pic('before',f?.before);pic('after',f?.after);$('frameNote').textContent=f?.note||'僅顯示已提供的模擬圖層。';let e=$('metrics');e.replaceChildren();let t=document.createElement('table');for(let row of [['指標','原配置','新配置','差異（新−原）'],...(s?.metrics||[]).map(m=>[m.label,`${m.before} ${m.unit}`,`${m.after} ${m.unit}`,`${(m.after-m.before).toPrecision(4)} ${m.unit}`])]){let tr=t.insertRow();row.forEach(v=>tr.insertCell().textContent=v)}e.append(t);if(!s?.metrics.length)e.append('尚無指標');}function load(d){if(!d||!Array.isArray(d.scenarios)||!d.scenarios.length||!d.source||!d.method)throw Error('缺少成果、來源或方法');let ids=new Set();for(let s of d.scenarios){if(typeof s.id!=='string'||ids.has(s.id)||!s.label||!Array.isArray(s.frames)||!Array.isArray(s.metrics)||s.metrics.some(m=>!m.label||typeof m.unit!=='string'||!Number.isFinite(m.before)||!Number.isFinite(m.after)))throw Error('方案格式錯誤');ids.add(s.id)}data=d;$('status').textContent='資料來源：'+d.source+'（匯入內容須由研究組核對）';$('method').textContent=d.method;options($('scenario'),d.scenarios.map(s=>[s.id,s.label]));days()}$('file').onchange=async()=>{try{load(JSON.parse(await $('file').files[0].text()))}catch(e){$('status').textContent=e.message}};$('scenario').onchange=()=>{$('metrics').hidden=true;days()};$('day').onchange=times;$('time').onchange=render;$('reveal').onclick=()=>{$('metrics').hidden=!$('metrics').hidden};$('match').onclick=()=>{let w=norm();let ss=data?.scenarios.filter(s=>Array.isArray(s.weights)&&s.weights.length===3&&s.weights.every(x=>Number.isFinite(x)&&x>=0)&&Math.abs(s.weights.reduce((a,b)=>a+b,0)-1)<.001)||[];if(!w||!ss.length){$('matched').textContent='沒有可比較的已運算權重方案';return}let dist=s=>s.weights.reduce((a,x,i)=>a+(x-w[i])**2,0);ss.sort((a,b)=>dist(a)-dist(b));$('scenario').value=ss[0].id;$('matched').textContent='最近的既有方案：'+ss[0].label+'；權重距離 '+Math.sqrt(dist(ss[0])).toFixed(3)+'。非即時最佳化。';$('metrics').hidden=true;days()};$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='播放時段';return}if(!$('time').options.length)return;$('play').textContent='暫停';timer=setInterval(()=>{let e=$('time');if(e.options.length){e.selectedIndex=(e.selectedIndex+1)%e.options.length;render()}},1200)};fetch('results.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(load).catch(()=>{});</script></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NTUT Smart Campus Lab｜智慧校園教室配置互動平台 V7.1</title>
+  <style>
+    :root {
+      --bg-deep: #050f1e;
+      --bg-navy: #0a192f;
+      --bg-card: rgba(15, 34, 58, 0.82);
+      --bg-card-solid: #0f223a;
+      --border-cyan: rgba(34, 211, 238, 0.24);
+      --border-strong: rgba(34, 211, 238, 0.58);
+      --cyan: #22d3ee;
+      --cyan-bright: #67e8f9;
+      --blue-accent: #38bdf8;
+      --text-white: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.42);
+      --warn-text: #fde68a;
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --ok-text: #6ee7b7;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.10), transparent 40%),
+        linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-white);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Sticky Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 15, 30, 0.84);
+      border-bottom: 1px solid var(--border-cyan);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      font-size: 15px;
+      color: var(--text-white);
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--text-soft);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--cyan-bright);
+      background: rgba(34, 211, 238, 0.1);
+      border-color: var(--border-cyan);
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 36px 32px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(14, 36, 64, 0.92), rgba(7, 20, 38, 0.95));
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(103, 232, 249, 0.2);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: var(--cyan-bright);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.2;
+      background: linear-gradient(90deg, #ffffff 0%, #a5f3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--text-soft);
+      max-width: 760px;
+      font-size: 15px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .kpi-card {
+      background: rgba(8, 22, 42, 0.78);
+      border: 1px solid var(--border-cyan);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .kpi-val {
+      font-size: clamp(22px, 2.8vw, 28px);
+      font-weight: 800;
+      color: var(--cyan-bright);
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 6px;
+    }
+
+    /* Cards / Sections */
+    .section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-cyan);
+      border-radius: 20px;
+      padding: 26px 24px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .section-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .section h2 {
+      margin: 2px 0 0;
+      font-size: 21px;
+      color: var(--text-white);
+    }
+
+    /* Pill Tabs */
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border-cyan);
+      background: rgba(11, 27, 49, 0.85);
+      color: var(--text-soft);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pill-btn:hover {
+      border-color: var(--cyan);
+      color: var(--text-white);
+    }
+    .pill-btn.active {
+      background: linear-gradient(135deg, #0891b2, #0284c7);
+      border-color: var(--cyan-bright);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+    }
+
+    /* Scenario Banner */
+    .scen-banner {
+      background: rgba(7, 20, 38, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .scen-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .scen-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-cyan { background: rgba(34, 211, 238, 0.16); color: var(--cyan-bright); border: 1px solid rgba(34, 211, 238, 0.45); }
+    .badge-blue { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+    .badge-slate { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+
+    /* Metric Grid inside Scenario */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .metric-box {
+      background: rgba(15, 34, 58, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .metric-box .m-label { font-size: 12px; color: var(--text-muted); }
+    .metric-box .m-val { font-size: 22px; font-weight: 800; color: var(--text-white); margin: 4px 0; }
+    .metric-box .m-delta { font-size: 12px; color: var(--cyan-bright); }
+
+    /* Visual Bar Comparison */
+    .bar-list { display: flex; flex-direction: column; gap: 14px; }
+    .bar-item {
+      background: rgba(7, 20, 38, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .bar-track {
+      height: 10px;
+      background: rgba(148, 163, 184, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(.22,1,.36,1);
+    }
+    .fill-orig { background: #64748b; }
+    .fill-v6 { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .fill-v5 { background: linear-gradient(90deg, #0891b2, #22d3ee); }
+
+    /* Notice / Limitation Box */
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      margin-top: 14px;
+    }
+    .notice strong { color: #fef3c7; }
+
+    /* Solver Day Grid */
+    .solver-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    /* Charts */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .chart-card {
+      background: rgba(7, 20, 38, 0.78);
+      border: 1px solid var(--border-cyan);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chart-card h3 {
+      margin: 0;
+      font-size: 15px;
+      color: var(--cyan-bright);
+    }
+    .chart-card img {
+      width: 100%;
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: zoom-in;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .chart-caption {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-cyan);
+      background: rgba(7, 20, 38, 0.65);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 540px;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+    }
+    th {
+      background: rgba(14, 36, 64, 0.9);
+      color: var(--cyan-bright);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight-row { background: rgba(34, 211, 238, 0.08); }
+
+    /* Action button */
+    .cta-btn {
+      appearance: none;
+      background: linear-gradient(135deg, #06b6d4, #0284c7);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .cta-btn:active { transform: scale(0.98); }
+
+    /* Method 2x2 Grid */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .method-card {
+      background: rgba(7, 20, 38, 0.68);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .method-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--cyan-bright);
+    }
+    .method-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-soft);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 10, 20, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(56, 189, 248, 0.16);
+    }
+
+    @media (max-width: 760px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 24px 18px; }
+      .section { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>NTUT Smart Campus Lab</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#scenarios">方案切換</a>
+        <a href="#solver">週一至週六求解</a>
+        <a href="#queue">排隊敏感度</a>
+        <a href="#visuals">模擬圖表</a>
+        <a href="#method">方法與限制</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badge">SMART CAMPUS OPTIMIZATION · V7.1 真實模擬成果</div>
+      <h1>北科大智慧校園教室配置與人流互動平台</h1>
+      <p>以實際排課資料與混合整數規劃（HiGHS）進行跨棟轉場與衝突最佳化。所有數據皆直接來自 V7.1 研究輸出檔案，未經虛構，並清楚標示原始模型支援範圍與限制。</p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">排課分析規模</div>
+          <div class="kpi-val">1,186 節</div>
+          <div class="kpi-sub">可異動 987 節・固定 199 節</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">教室重疊衝突消除</div>
+          <div class="kpi-val">85 → 0</div>
+          <div class="kpi-sub">V7.1 A/B/C 衝突降幅 100%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">移動距離改善班級</div>
+          <div class="kpi-val">29 班</div>
+          <div class="kpi-sub">惡化班級數：0 班（零退步）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">推薦柏拉圖非支配解</div>
+          <div class="kpi-val">方案 C</div>
+          <div class="kpi-sub">最少課程異動：210 節</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Scenario Switcher & Comparison -->
+    <section class="section" id="scenarios">
+      <div class="section-head">
+        <div>
+          <div class="section-num">01 / SCENARIO EXPLORER</div>
+          <h2>最佳化方案切換與數據比較</h2>
+        </div>
+        <button class="cta-btn" id="toggleTableBtn">隱藏／展開全方案總表</button>
+      </div>
+
+      <div class="pill-row" id="scenarioTabs"></div>
+
+      <div class="scen-banner" id="scenarioDetail"></div>
+
+      <div id="allScenarioTableWrap" style="margin-top: 16px;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>方案</th>
+                <th>課程異動數</th>
+                <th>容量不足數</th>
+                <th>總移動距離 (m)</th>
+                <th>改善班級</th>
+                <th>惡化班級</th>
+                <th>柏拉圖非支配解</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>權重配對限制說明：</strong>V7.1 原始研究輸出未包含「移動效率／壅塞改善／公平性」三軸權重掃描向量；為避免以假權重誤導，本平台停用即時權重滑桿，直接提供所有經 HiGHS 實際求解完成的真實方案進行切換比較。
+      </div>
+    </section>
+
+    <!-- 02 Monday-Saturday Solver Log Explorer -->
+    <section class="section" id="solver">
+      <div class="section-head">
+        <div>
+          <div class="section-num">02 / DAILY SOLVER INSPECTOR</div>
+          <h2>星期切換：週一至週六 HiGHS 真實求解紀錄</h2>
+        </div>
+      </div>
+      <p style="margin:0 0 14px; color:var(--text-soft); font-size:14px;">
+        切換下方「星期」與目前選取的 V7.1 方案（A / B / C），檢視各日實際求解目標函數值、收斂狀態、MIP Gap 與模型規模（來源：<code>A/B/C_solver_log.json</code>）。
+      </p>
+
+      <div class="pill-row" id="dayTabs"></div>
+      <div id="solverContent"></div>
+
+      <div class="notice">
+        <strong>星期／時段人流熱力圖限制：</strong>V7.1 原始模型輸出僅包含週一至週六之最佳化求解紀錄與全週彙總圖表，<strong>並未產出分時段（HH:MM）校園地圖人流熱力圖</strong>。為遵循「不得虛構數據」原則，本平台不製作假逐時熱力圖動畫。
+      </div>
+    </section>
+
+    <!-- 03 Queue Sensitivity Interactive Comparison -->
+    <section class="section" id="queue">
+      <div class="section-head">
+        <div>
+          <div class="section-num">03 / BEFORE VS. AFTER QUEUE SIMULATION</div>
+          <h2>優化前後排隊敏感度比較（到達率切換）</h2>
+        </div>
+      </div>
+      <p style="margin:0 0 14px; color:var(--text-soft); font-size:14px;">
+        點選不同到達率情境，比較「原配置（Original）」與優化方案（V6、V5）在平均排隊秒數與總排隊人秒數的改善幅度（來源：<code>existing_queue_sensitivity.csv</code>，皆為模擬值非實測）。
+      </p>
+
+      <div class="pill-row" id="rateTabs"></div>
+      <div class="bar-list" id="queueBars"></div>
+
+      <div class="notice">
+        <strong>排隊模擬範圍限制：</strong>原始檔案 <code>existing_queue_sensitivity.csv</code> 僅包含 Original、V5 與 V6 三組方案之物理排隊模擬結果，V7.1 方案 A / B / C 並未重新執行排隊模擬，故不自行推估其排隊秒數。
+      </div>
+    </section>
+
+    <!-- 04 Visual Charts -->
+    <section class="section" id="visuals">
+      <div class="section-head">
+        <div>
+          <div class="section-num">04 / SIMULATION CHARTS</div>
+          <h2>V7.1 實際產出分析圖表（點擊圖片可放大）</h2>
+        </div>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>多目標權衡分析圖（tradeoff.png）</h3>
+          <img src="assets/tradeoff.png" alt="V7.1 多目標權衡分析圖" onclick="openLightbox(this.src)">
+          <div class="chart-caption">呈現 V5、V6 與 V7.1 方案 A / B / C 在異動節數、容量不足與總移動距離間的權衡關係。</div>
+        </div>
+        <div class="chart-card">
+          <h3>排隊敏感度分析圖（queue_sensitivity.png）</h3>
+          <img src="assets/queue_sensitivity.png" alt="排隊敏感度分析圖" onclick="openLightbox(this.src)">
+          <div class="chart-caption">呈現不同到達率（0.50 / 0.75 / 1.00）下，原配置與 V5 / V6 的排隊等候時間變化（模擬結果非實測）。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Methodology & Limitations -->
+    <section class="section" id="method">
+      <div class="section-head">
+        <div>
+          <div class="section-num">05 / METHODOLOGY & LIMITATIONS</div>
+          <h2>研究方法、資料來源與模型限制</h2>
+        </div>
+      </div>
+      <div class="method-grid">
+        <div class="method-card">
+          <h3>1. 資料來源與排課範圍</h3>
+          <p>所有數值取自 <code>V71_results.zip</code>（<code>optimization_summary.csv</code>、<code>existing_queue_sensitivity.csv</code>、<code>A/B/C_summary.json</code> 與 <code>A/B/C_solver_log.json</code>）。涵蓋 1,186 節課（可異動 987 節、固定 199 節、未解析 2,054 筆、136 條轉場路徑）。</p>
+        </div>
+        <div class="method-card">
+          <h3>2. 求解器與收斂邊界</h3>
+          <p>採用 HiGHS 求解週一至週六之最佳化模型。週一、二、三、六皆達最佳解（Optimal）；週四與週五達求解時間上限（Time limit reached），MIP Gap 介於 0.00029 至 0.012。</p>
+        </div>
+        <div class="method-card">
+          <h3>3. 原始模型未支援項目</h3>
+          <p>① 未提供「原配置總移動距離」原始基準檔；② 未產出分星期、分時段校園地圖熱力圖；③ 未提供三軸權重掃描向量；④ A/B/C 方案未重跑物理排隊模擬。上述缺項均如實標示、絕不補假值。</p>
+        </div>
+        <div class="method-card">
+          <h3>4. 隱私與模擬聲明</h3>
+          <p>本平台僅公開匿名彙總後之模擬分析數據，不含任何學生個人課表、姓名、學號或可識別移動軌跡；所有結果皆為數學模型模擬推估，非校園實地量測數據。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      NTUT Smart Campus Lab · 智慧校園互動平台（V7.1 正式展示版）｜所有數據皆可追溯至研究原始輸出檔案
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="放大檢視圖表">
+  </div>
+
+  <script>
+    const DATA = {"meta": {"title": "NTUT Smart Campus Lab", "subtitle": "國立臺北科技大學・教室配置最佳化與人流研究互動平台（V7.1）", "total_sessions": 1186, "movable": 987, "fixed": 199, "unresolved": 2054, "routes": 136, "existing_overlap": 85, "new_overlap": 0}, "scenarios": [{"id": "C", "shortName": "方案 C（推薦）", "name": "V7.1 方案 C｜柏拉圖非支配解・最少異動", "tag": "柏拉圖非支配解", "tagType": "cyan", "desc": "在維持相同總移動距離（3,834.78 m）與 29 個班級改善的前提下，將課程異動數壓低至全方案最少的 210 節，兼顧排課穩定性與衝突消除。", "changes": 210, "shortfalls": 7, "distance": 3834.78, "improved_cohorts": 29, "worse_cohorts": 0, "overlap_before": 85, "overlap_after": 0, "nondominated": true, "hasQueueSim": false, "solverLog": [{"day": "一", "status": 0, "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)", "mip_gap": 0.0, "objective": 100312.99253193843, "variables": 10829, "constraints": 1455}, {"day": "二", "status": 0, "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)", "mip_gap": 0.0, "objective": 8701.279441874483, "variables": 10146, "constraints": 1610}, {"day": "三", "status": 0, "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)", "mip_gap": 0.0, "objective": 9524.893590404941, "variables": 12843, "constraints": 1755}, {"day": "四", "status": 1, "message": "Time limit reached. (HiGHS Status 13: Time limit reached)", "mip_gap": 0.005328719653616427, "objective": 6067.621768726943, "variables": 14709, "constraints": 1671}, {"day": "五", "status": 1, "message": "Time limit reached. (HiGHS Status 13: Time limit reached)", "mip_gap": 0.011995569101549928, "objective": 28954.599668208357, "variables": 12935, "constraints": 1741}, {"day": "六", "status": 0, "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)", "mip_gap": 0.0, "objective": 1931.406526033664, "variables": 1575, "constraints": 1023}]}, {"id": "A", "shortName": "方案 A", "name": "V7.1 方案 A｜標準重排解", "tag": "V7.1 實測解", "tagType": "slate", "desc": "異動 298 節課程，完全消除 85 格教室重疊衝突，29 個班級移動距離獲得改善、0 班惡化。", "changes": 298, "shortfalls": 7, "distance": 3834.78, "improved_cohorts": 29, "worse_cohorts": 0, "overlap_before": 85, "overlap_after": 0, "nondominated": false, "hasQueueSim": false, "solverLog": [{"day": "一", "status": 0, "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)", "mip_gap": 0.0, "objective": 94465.31917898872, "variables": 10829, "constraints": 1455}, {"day": "二", "status": 0, "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)", "mip_gap": 6.40929570381644e-05, "objective": 5200.779441874488, "variables": 10146, "constraints": 1610}, {"day": "三", "status": 0, "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)", "mip_gap": 5.925664320529382e-05, "objective": 5264.50419947492, "variables": 12843, "constraints": 1755}, {"day": "四", "status": 1, "message": "Time limit reached. (HiGHS Status 13: Time limit reached)", "mip_gap": 0.003667608235784945, "objective": 2156.5621479189454, "variables": 14709, "constraints": 1671}, {"day": "五", "status": 1, "message": "Time limit reached. (HiGHS Status 13: Time limit reached)", "mip_gap": 0.0002904968379603716, "objective": 24440.40953605016, "variables": 12935, "constraints": 1741}, {"day": "六", "status": 0, "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)", "mip_gap": 0.0, "objective": 628.975096767347, "variables": 1575, "constraints": 1023}]}, {"id": "B", "shortName": "方案 B", "name": "V7.1 方案 B｜高異動探索解", "tag": "V7.1 實測解", "tagType": "slate", "desc": "異動 309 節課程，同樣達成 0 重疊衝突與 29 班改善，但在異動成本上被方案 C 支配。", "changes": 309, "shortfalls": 7, "distance": 3834.78, "improved_cohorts": 29, "worse_cohorts": 0, "overlap_before": 85, "overlap_after": 0, "nondominated": false, "hasQueueSim": false, "solverLog": [{"day": "一", "status": 0, "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)", "mip_gap": 0.0, "objective": 106869.31917898872, "variables": 10829, "constraints": 1455}, {"day": "二", "status": 0, "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)", "mip_gap": 2.6064514979489167e-05, "objective": 12788.779441874489, "variables": 10146, "constraints": 1610}, {"day": "三", "status": 0, "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)", "mip_gap": 2.454663521698568e-05, "objective": 13720.50419947492, "variables": 12843, "constraints": 1755}, {"day": "四", "status": 1, "message": "Time limit reached. (HiGHS Status 13: Time limit reached)", "mip_gap": 0.003249899656918486, "objective": 9943.41052905656, "variables": 14709, "constraints": 1671}, {"day": "五", "status": 1, "message": "Time limit reached. (HiGHS Status 13: Time limit reached)", "mip_gap": 0.0006211442309026587, "objective": 32990.29582190336, "variables": 12935, "constraints": 1741}, {"day": "六", "status": 0, "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)", "mip_gap": 0.0, "objective": 3596.975096767347, "variables": 1575, "constraints": 1023}]}, {"id": "V6", "shortName": "V6 基準", "name": "V6 基準方案｜含排隊敏感度模擬", "tag": "含排隊模擬", "tagType": "blue", "desc": "異動 303 節，容量不足壓低至 7 節，並附帶三種到達率（0.50 / 0.75 / 1.00）的排隊等候時間模擬對照。", "changes": 303, "shortfalls": 7, "distance": 3834.78, "improved_cohorts": 29, "worse_cohorts": 0, "overlap_before": null, "overlap_after": null, "nondominated": false, "hasQueueSim": true, "solverLog": null}, {"id": "V5", "shortName": "V5 距離最優", "name": "V5 方案｜最低總移動距離・含排隊模擬", "tag": "柏拉圖非支配解", "tagType": "cyan", "desc": "達成全方案最低總移動距離（3,815.35 m）與最低排隊秒數，但代價為較高的課程異動數（333 節）與容量不足（34 節）。", "changes": 333, "shortfalls": 34, "distance": 3815.35, "improved_cohorts": 29, "worse_cohorts": 0, "overlap_before": null, "overlap_after": null, "nondominated": true, "hasQueueSim": true, "solverLog": null}], "queueSensitivity": [{"rate": "0.50", "label": "到達率 0.50（高尖峰集中）", "original": {"mean_s": 32.69, "person_s": 3373044}, "V6": {"mean_s": 27.94, "person_s": 2859958}, "V5": {"mean_s": 27.3, "person_s": 2793223}}, {"rate": "0.75", "label": "到達率 0.75（中度分散）", "original": {"mean_s": 12.48, "person_s": 1287915}, "V6": {"mean_s": 8.4, "person_s": 859297}, "V5": {"mean_s": 8.04, "person_s": 822226}}, {"rate": "1.00", "label": "到達率 1.00（均勻到達）", "original": {"mean_s": 5.1, "person_s": 525819}, "V6": {"mean_s": 1.99, "person_s": 204152}, "V5": {"mean_s": 1.68, "person_s": 171526}}]};
+
+    let activeScenId = 'C';
+    let activeDay = '一';
+    let activeRate = '0.50';
+
+    function renderScenarioTabs() {
+      const wrap = document.getElementById('scenarioTabs');
+      wrap.innerHTML = '';
+      DATA.scenarios.forEach(s => {
+        const btn = document.createElement('button');
+        btn.className = 'pill-btn' + (s.id === activeScenId ? ' active' : '');
+        btn.textContent = s.shortName;
+        btn.onclick = () => {
+          activeScenId = s.id;
+          renderScenarioTabs();
+          renderScenarioDetail();
+          renderSummaryTable();
+          renderSolverSection();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderScenarioDetail() {
+      const s = DATA.scenarios.find(x => x.id === activeScenId);
+      const overlapHtml = s.overlap_before !== null
+        ? `<div class="m-val">${s.overlap_before} → ${s.overlap_after} 格</div><div class="m-delta">完全消除（-100%）</div>`
+        : `<div class="m-val">未附數據</div><div class="m-delta">僅 V7.1 A/B/C 提供重疊格數</div>`;
+
+      document.getElementById('scenarioDetail').innerHTML = `
+        <div class="scen-title-row">
+          <span class="scen-title">${s.name}</span>
+          <span class="badge badge-${s.tagType}">${s.tag}</span>
+          ${s.nondominated ? '<span class="badge badge-ok">Pareto 最優前緣</span>' : ''}
+        </div>
+        <p style="margin:0; color:var(--text-soft); font-size:14px;">${s.desc}</p>
+        <div class="metric-grid">
+          <div class="metric-box">
+            <div class="m-label">課程異動節數（changes）</div>
+            <div class="m-val">${s.changes} 節</div>
+            <div class="m-delta">佔可異動課程 ${(s.changes / DATA.meta.movable * 100).toFixed(1)}%</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">教室重疊衝突（overlap）</div>
+            ${overlapHtml}
+          </div>
+          <div class="metric-box">
+            <div class="m-label">優化後總移動距離</div>
+            <div class="m-val">${s.distance.toLocaleString()} m</div>
+            <div class="m-delta">${s.improved_cohorts} 班改善・${s.worse_cohorts} 班惡化</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">容量不足課程（shortfalls）</div>
+            <div class="m-val">${s.shortfalls} 節</div>
+            <div class="m-delta">佔總課程 ${(s.shortfalls / DATA.meta.total_sessions * 100).toFixed(2)}%</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSummaryTable() {
+      const tbody = document.getElementById('summaryTableBody');
+      tbody.innerHTML = DATA.scenarios.map(s => `
+        <tr class="${s.id === activeScenId ? 'highlight-row' : ''}">
+          <td><strong>${s.shortName}</strong></td>
+          <td>${s.changes} 節</td>
+          <td>${s.shortfalls} 節</td>
+          <td>${s.distance.toLocaleString()}</td>
+          <td style="color:var(--ok-text); font-weight:700;">${s.improved_cohorts} 班</td>
+          <td>${s.worse_cohorts} 班</td>
+          <td>${s.nondominated ? '<span class="badge badge-cyan">是 (True)</span>' : '<span class="badge badge-slate">否 (False)</span>'}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderDayTabs() {
+      const days = ['一', '二', '三', '四', '五', '六'];
+      const wrap = document.getElementById('dayTabs');
+      wrap.innerHTML = '';
+      days.forEach(d => {
+        const btn = document.createElement('button');
+        btn.className = 'pill-btn' + (d === activeDay ? ' active' : '');
+        btn.textContent = '週' + d;
+        btn.onclick = () => {
+          activeDay = d;
+          renderDayTabs();
+          renderSolverSection();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderSolverSection() {
+      let s = DATA.scenarios.find(x => x.id === activeScenId);
+      const container = document.getElementById('solverContent');
+      if (!s.solverLog) {
+        // Fallback to showing V7.1 C solver log with clear note if user is currently on V5/V6
+        const cScen = DATA.scenarios.find(x => x.id === 'C');
+        const entry = cScen.solverLog.find(x => x.day === activeDay);
+        container.innerHTML = `
+          <div style="font-size:13px; color:var(--cyan-bright); margin-bottom:10px;">
+            目前選取的「${s.shortName}」無附帶逐日 solver log，下方自動顯示 <strong>V7.1 方案 C</strong> 之週${activeDay}真實求解數據（切換至方案 A / B / C 可比較各日差異）。
+          </div>
+          ${buildSolverCards(entry, 'V7.1 方案 C')}
+        `;
+        return;
+      }
+      const entry = s.solverLog.find(x => x.day === activeDay);
+      container.innerHTML = buildSolverCards(entry, s.shortName);
+    }
+
+    function buildSolverCards(entry, label) {
+      const isOptimal = entry.status === 0;
+      const statusBadge = isOptimal
+        ? '<span class="badge badge-ok">Optimal 最佳解</span>'
+        : '<span class="badge badge-warn">達時間上限 (Time Limit)</span>';
+      return `
+        <div class="scen-banner" style="margin-bottom:0;">
+          <div class="scen-title-row">
+            <span class="scen-title">${label}・週${entry.day} 求解詳情</span>
+            ${statusBadge}
+          </div>
+          <div style="font-size:12.5px; color:var(--text-muted);">${entry.message}</div>
+          <div class="solver-grid">
+            <div class="metric-box">
+              <div class="m-label">目標函數值 (Objective)</div>
+              <div class="m-val" style="font-size:20px;">${entry.objective.toLocaleString(undefined, {maximumFractionDigits: 2})}</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">收斂誤差 (MIP Gap)</div>
+              <div class="m-val" style="font-size:20px;">${(entry.mip_gap * 100).toFixed(4)}%</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">決策變數數 (Variables)</div>
+              <div class="m-val" style="font-size:20px;">${entry.variables.toLocaleString()}</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">限制式數 (Constraints)</div>
+              <div class="m-val" style="font-size:20px;">${entry.constraints.toLocaleString()}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRateTabs() {
+      const wrap = document.getElementById('rateTabs');
+      wrap.innerHTML = '';
+      DATA.queueSensitivity.forEach(q => {
+        const btn = document.createElement('button');
+        btn.className = 'pill-btn' + (q.rate === activeRate ? ' active' : '');
+        btn.textContent = q.label;
+        btn.onclick = () => {
+          activeRate = q.rate;
+          renderRateTabs();
+          renderQueueBars();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderQueueBars() {
+      const q = DATA.queueSensitivity.find(x => x.rate === activeRate);
+      const maxMean = q.original.mean_s;
+      const maxPs = q.original.person_s;
+      const v6MeanDiff = ((q.V6.mean_s - q.original.mean_s) / q.original.mean_s * 100).toFixed(1);
+      const v5MeanDiff = ((q.V5.mean_s - q.original.mean_s) / q.original.mean_s * 100).toFixed(1);
+      const v6PsDiff = ((q.V6.person_s - q.original.person_s) / q.original.person_s * 100).toFixed(1);
+      const v5PsDiff = ((q.V5.person_s - q.original.person_s) / q.original.person_s * 100).toFixed(1);
+
+      document.getElementById('queueBars').innerHTML = `
+        <div class="bar-item">
+          <div class="bar-top">
+            <strong>平均排隊等候秒數（秒）</strong>
+            <span style="color:var(--cyan-bright); font-size:13px;">到達率 ${q.rate}</span>
+          </div>
+          <div style="font-size:13px; margin-bottom:4px;">原配置 (Original)：<strong>${q.original.mean_s.toFixed(2)} 秒</strong></div>
+          <div class="bar-track"><div class="bar-fill fill-orig" style="width:100%"></div></div>
+          <div style="font-size:13px; margin-bottom:4px;">V6 優化方案：<strong>${q.V6.mean_s.toFixed(2)} 秒</strong> <span style="color:var(--ok-text);">(${v6MeanDiff}%)</span></div>
+          <div class="bar-track"><div class="bar-fill fill-v6" style="width:${(q.V6.mean_s / maxMean * 100).toFixed(1)}%"></div></div>
+          <div style="font-size:13px; margin-bottom:4px;">V5 優化方案：<strong>${q.V5.mean_s.toFixed(2)} 秒</strong> <span style="color:var(--ok-text);">(${v5MeanDiff}%)</span></div>
+          <div class="bar-track"><div class="bar-fill fill-v5" style="width:${(q.V5.mean_s / maxMean * 100).toFixed(1)}%"></div></div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-top">
+            <strong>全校總排隊人秒數（人·秒）</strong>
+            <span style="color:var(--cyan-bright); font-size:13px;">到達率 ${q.rate}</span>
+          </div>
+          <div style="font-size:13px; margin-bottom:4px;">原配置 (Original)：<strong>${q.original.person_s.toLocaleString()} 人·秒</strong></div>
+          <div class="bar-track"><div class="bar-fill fill-orig" style="width:100%"></div></div>
+          <div style="font-size:13px; margin-bottom:4px;">V6 優化方案：<strong>${q.V6.person_s.toLocaleString()} 人·秒</strong> <span style="color:var(--ok-text);">(${v6PsDiff}%)</span></div>
+          <div class="bar-track"><div class="bar-fill fill-v6" style="width:${(q.V6.person_s / maxPs * 100).toFixed(1)}%"></div></div>
+          <div style="font-size:13px; margin-bottom:4px;">V5 優化方案：<strong>${q.V5.person_s.toLocaleString()} 人·秒</strong> <span style="color:var(--ok-text);">(${v5PsDiff}%)</span></div>
+          <div class="bar-track"><div class="bar-fill fill-v5" style="width:${(q.V5.person_s / maxPs * 100).toFixed(1)}%"></div></div>
+        </div>
+      `;
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    document.getElementById('toggleTableBtn').onclick = () => {
+      const el = document.getElementById('allScenarioTableWrap');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    };
+
+    renderScenarioTabs();
+    renderScenarioDetail();
+    renderSummaryTable();
+    renderDayTabs();
+    renderSolverSection();
+    renderRateTabs();
+    renderQueueBars();
+  </script>
+</body>
+</html>
