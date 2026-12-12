@@ -6,224 +6,223 @@
   <title>NTUT Smart Campus Lab｜智慧校園教室配置互動平台 V7.1</title>
   <style>
     :root {
-      --bg-deep: #040d1a;
-      --bg-card: rgba(13, 31, 54, 0.85);
-      --border-cyan: rgba(34, 211, 238, 0.25);
-      --border-strong: rgba(34, 211, 238, 0.62);
-      --cyan: #22d3ee;
-      --cyan-bright: #67e8f9;
-      --blue-accent: #38bdf8;
-      --text-white: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-soft: #cbd5e1;
-      --warn-bg: rgba(245, 158, 11, 0.12);
-      --warn-border: rgba(245, 158, 11, 0.42);
-      --warn-text: #fde68a;
-      --ok-bg: rgba(16, 185, 129, 0.15);
-      --ok-text: #6ee7b7;
+      --bg-deep: #ffffff;
+      --bg-soft: #f8fafc;
+      --bg-card: #ffffff;
+      --border-cyan: #e2e8f0;
+      --border-strong: #bae6fd;
+      --cyan: #0284c7;
+      --cyan-bright: #0369a1;
+      --blue-accent: #2563eb;
+      --text-white: #0f172a;
+      --text-muted: #64748b;
+      --text-soft: #334155;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #b45309;
+      --ok-bg: #ecfdf5;
+      --ok-text: #047857;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background-color: var(--bg-deep);
+      background-color: #ffffff;
       background-image:
-        radial-gradient(circle at 15% 8%, rgba(34, 211, 238, 0.13), transparent 36%),
-        radial-gradient(circle at 85% 22%, rgba(56, 189, 248, 0.11), transparent 38%),
-        linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+        linear-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
       color: var(--text-white);
       font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
       line-height: 1.6;
     }
     .topbar {
       position: sticky; top: 0; z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(4, 13, 26, 0.88);
-      border-bottom: 1px solid var(--border-cyan);
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid #e2e8f0;
+      box-shadow: 0 1px 8px rgba(15, 23, 42, 0.04);
     }
     .topbar-inner {
       max-width: 1120px; margin: 0 auto; padding: 12px 18px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; }
-    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: #0f172a; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: #0284c7; box-shadow: 0 0 8px rgba(2, 132, 199, 0.45); }
     .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
     .nav-links a {
-      color: var(--text-soft); text-decoration: none; font-size: 13px;
+      color: #475569; text-decoration: none; font-size: 13px; font-weight: 600;
       padding: 6px 11px; border-radius: 999px; border: 1px solid transparent; transition: 0.2s;
     }
-    .nav-links a:hover { color: var(--cyan-bright); background: rgba(34,211,238,0.12); border-color: var(--border-cyan); }
+    .nav-links a:hover { color: #0369a1; background: #f0f9ff; border-color: #bae6fd; }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 64px; }
     .hero {
       padding: 32px 28px; border-radius: 22px;
-      background: linear-gradient(135deg, rgba(14, 36, 64, 0.94), rgba(6, 18, 35, 0.96));
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+      border: 1px solid #bae6fd;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
       margin-bottom: 22px;
     }
     .hero-badge {
       display: inline-block; padding: 4px 14px; border-radius: 999px;
-      background: rgba(34,211,238,0.14); border: 1px solid rgba(34,211,238,0.45);
-      color: var(--cyan-bright); font-size: 12px; font-weight: 700; letter-spacing: 0.8px; margin-bottom: 12px;
+      background: #e0f2fe; border: 1px solid #7dd3fc;
+      color: #0369a1; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; margin-bottom: 12px;
     }
     .hero h1 {
       margin: 0 0 10px; font-size: clamp(24px, 4vw, 36px); line-height: 1.2;
-      background: linear-gradient(90deg, #ffffff 0%, #a5f3fc 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      color: #0f172a;
     }
-    .hero p { margin: 0; color: var(--text-soft); max-width: 780px; font-size: 14.5px; }
+    .hero p { margin: 0; color: #334155; max-width: 780px; font-size: 14.5px; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
     .kpi-card {
-      background: rgba(7, 20, 38, 0.82); border: 1px solid var(--border-cyan);
+      background: #ffffff; border: 1px solid #e2e8f0;
       border-radius: 16px; padding: 15px 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     }
-    .kpi-label { font-size: 12px; color: var(--text-muted); }
-    .kpi-val { font-size: clamp(21px, 2.6vw, 27px); font-weight: 800; color: var(--cyan-bright); margin: 4px 0; }
-    .kpi-sub { font-size: 12px; color: var(--text-soft); }
+    .kpi-label { font-size: 12px; color: #64748b; font-weight: 600; }
+    .kpi-val { font-size: clamp(21px, 2.6vw, 27px); font-weight: 800; color: #0284c7; margin: 4px 0; }
+    .kpi-sub { font-size: 12px; color: #475569; }
 
     .section {
-      background: var(--bg-card); border: 1px solid var(--border-cyan);
-      border-radius: 20px; padding: 24px 22px; margin-bottom: 22px; backdrop-filter: blur(8px);
+      background: #ffffff; border: 1px solid #e2e8f0;
+      border-radius: 20px; padding: 24px 22px; margin-bottom: 22px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
     }
     .section-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-    .section-num { font-size: 12px; font-weight: 700; color: var(--cyan); letter-spacing: 1.4px; }
-    .section h2 { margin: 2px 0 0; font-size: 20px; }
+    .section-num { font-size: 12px; font-weight: 700; color: #0284c7; letter-spacing: 1.4px; }
+    .section h2 { margin: 2px 0 0; font-size: 20px; color: #0f172a; }
 
     .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .pill-btn {
-      appearance: none; border: 1px solid var(--border-cyan); background: rgba(9, 24, 44, 0.88);
-      color: var(--text-soft); padding: 9px 15px; border-radius: 12px; font-size: 14px; font-weight: 600;
-      cursor: pointer; transition: 0.2s;
+      appearance: none; border: 1px solid #cbd5e1; background: #ffffff;
+      color: #334155; padding: 8px 14px; border-radius: 11px; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; transition: 0.18s;
     }
-    .pill-btn:hover { border-color: var(--cyan); color: #fff; }
+    .pill-btn:hover { border-color: #0284c7; color: #0369a1; background: #f0f9ff; }
     .pill-btn.active {
-      background: linear-gradient(135deg, #0891b2, #0284c7); border-color: var(--cyan-bright);
-      color: #fff; box-shadow: 0 0 16px rgba(34,211,238,0.35);
+      background: linear-gradient(135deg, #0284c7, #0369a1); border-color: #0284c7;
+      color: #ffffff; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
     }
 
     .cta-btn {
-      appearance: none; background: linear-gradient(135deg, #06b6d4, #0284c7);
-      color: #fff; border: none; border-radius: 12px; padding: 10px 18px;
-      font-size: 13.5px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(6,182,212,0.3);
+      appearance: none; background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff; border: none; border-radius: 11px; padding: 9px 16px;
+      font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+      transition: 0.18s;
     }
-    .cta-btn.secondary { background: rgba(15, 34, 58, 0.9); border: 1px solid var(--cyan); box-shadow: none; }
+    .cta-btn:hover { filter: brightness(1.06); }
+    .cta-btn.secondary { background: #ffffff; color: #0369a1; border: 1px solid #0284c7; box-shadow: none; }
+    .cta-btn.secondary:hover { background: #f0f9ff; }
 
     /* Goal Quick Selector */
     .goal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
     .goal-card {
       text-align: left; cursor: pointer; padding: 15px 16px; border-radius: 16px;
-      background: rgba(7, 20, 38, 0.78); border: 1px solid var(--border-cyan); color: var(--text-white);
+      background: #f8fafc; border: 1px solid #e2e8f0; color: #0f172a;
       transition: 0.2s;
     }
-    .goal-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
-    .goal-card.picked { border-color: var(--cyan-bright); background: rgba(8, 145, 178, 0.22); box-shadow: 0 0 20px rgba(34,211,238,0.22); }
-    .goal-card .g-title { font-weight: 700; font-size: 15px; color: var(--cyan-bright); margin-bottom: 4px; }
-    .goal-card .g-desc { font-size: 13px; color: var(--text-soft); }
+    .goal-card:hover { border-color: #38bdf8; background: #f0f9ff; transform: translateY(-2px); }
+    .goal-card.picked { border-color: #0284c7; background: #e0f2fe; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.14); }
+    .goal-card .g-title { font-weight: 700; font-size: 15px; color: #0369a1; margin-bottom: 4px; }
+    .goal-card .g-desc { font-size: 13px; color: #334155; }
 
     .scen-banner {
-      background: rgba(7, 20, 38, 0.76); border: 1px solid rgba(56,189,248,0.26);
+      background: #f8fafc; border: 1px solid #e2e8f0;
       border-radius: 16px; padding: 18px; margin-bottom: 16px;
     }
     .scen-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-    .scen-title { font-size: 17px; font-weight: 700; }
+    .scen-title { font-size: 17px; font-weight: 700; color: #0f172a; }
     .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-    .badge-cyan { background: rgba(34,211,238,0.16); color: var(--cyan-bright); border: 1px solid rgba(34,211,238,0.45); }
-    .badge-blue { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45); }
-    .badge-slate { background: rgba(148,163,184,0.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.35); }
-    .badge-ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid rgba(16,185,129,0.4); }
-    .badge-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+    .badge-cyan { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .badge-blue { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+    .badge-slate { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .badge-ok { background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; }
+    .badge-warn { background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; }
 
     .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; }
     .metric-box {
-      background: rgba(15, 34, 58, 0.78); border: 1px solid rgba(56,189,248,0.2);
+      background: #ffffff; border: 1px solid #e2e8f0;
       border-radius: 14px; padding: 14px;
     }
-    .m-label { font-size: 12px; color: var(--text-muted); }
-    .m-val { font-size: 21px; font-weight: 800; margin: 4px 0; }
-    .m-delta { font-size: 12px; color: var(--cyan-bright); }
+    .m-label { font-size: 12px; color: #64748b; font-weight: 600; }
+    .m-val { font-size: 21px; font-weight: 800; color: #0f172a; margin: 4px 0; }
+    .m-delta { font-size: 12px; color: #0284c7; font-weight: 600; }
 
     /* Interactive SVG Plot & PK Compare */
     .split-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 14px; }
     .panel-box {
-      background: rgba(7, 20, 38, 0.76); border: 1px solid var(--border-cyan);
+      background: #f8fafc; border: 1px solid #e2e8f0;
       border-radius: 16px; padding: 16px;
     }
-    .panel-box h3 { margin: 0 0 10px; font-size: 15px; color: var(--cyan-bright); }
+    .panel-box h3 { margin: 0 0 10px; font-size: 15px; color: #0369a1; }
     .pk-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
     select {
-      background: #0f223a; color: #fff; border: 1px solid var(--cyan);
+      background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1;
       border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 600;
     }
 
     /* Bar Chart */
     .bar-list { display: flex; flex-direction: column; gap: 14px; }
     .bar-item {
-      background: rgba(7, 20, 38, 0.72); border: 1px solid rgba(56,189,248,0.2);
+      background: #f8fafc; border: 1px solid #e2e8f0;
       border-radius: 14px; padding: 14px 16px;
     }
-    .bar-track { height: 11px; background: rgba(148,163,184,0.18); border-radius: 999px; overflow: hidden; margin: 4px 0 10px; }
+    .bar-track { height: 11px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 4px 0 10px; }
     .bar-fill { height: 100%; border-radius: 999px; transition: width 0.45s cubic-bezier(.22,1,.36,1); }
     .fill-orig { background: #64748b; }
     .fill-v6 { background: linear-gradient(90deg, #0284c7, #38bdf8); }
-    .fill-v5 { background: linear-gradient(90deg, #0891b2, #22d3ee); }
+    .fill-v5 { background: linear-gradient(90deg, #0d9488, #14b8a6); }
 
     /* Daily Solver Visual Bars */
-    .day-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: end; height: 130px; margin: 14px 0 8px; padding: 10px; background: rgba(4,13,26,0.55); border-radius: 14px; border: 1px solid rgba(56,189,248,0.16); }
+    .day-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: end; height: 130px; margin: 14px 0 8px; padding: 10px; background: #f8fafc; border-radius: 14px; border: 1px solid #e2e8f0; }
     .day-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; cursor: pointer; }
-    .day-bar { width: 62%; max-width: 40px; border-radius: 6px 6px 2px 2px; background: rgba(56,189,248,0.45); transition: 0.25s; }
-    .day-col.active .day-bar { background: linear-gradient(180deg, #67e8f9, #0284c7); box-shadow: 0 0 14px rgba(34,211,238,0.5); }
-    .day-col span { font-size: 12px; margin-top: 6px; color: var(--text-soft); }
-    .day-col.active span { color: var(--cyan-bright); font-weight: 700; }
+    .day-bar { width: 62%; max-width: 40px; border-radius: 6px 6px 2px 2px; background: #93c5fd; transition: 0.25s; }
+    .day-col.active .day-bar { background: linear-gradient(180deg, #0284c7, #0369a1); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3); }
+    .day-col span { font-size: 12px; margin-top: 6px; color: #475569; }
+    .day-col.active span { color: #0369a1; font-weight: 700; }
 
     .notice {
-      background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text);
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
       border-radius: 14px; padding: 13px 15px; font-size: 13.5px; margin-top: 14px;
     }
-    .notice strong { color: #fef3c7; }
+    .notice strong { color: #78350f; }
 
     .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .chart-card {
-      background: rgba(7, 20, 38, 0.78); border: 1px solid var(--border-cyan);
+      background: #f8fafc; border: 1px solid #e2e8f0;
       border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
     }
-    .chart-card h3 { margin: 0; font-size: 15px; color: var(--cyan-bright); }
-    .chart-card img { width: 100%; border-radius: 10px; background: #fff; cursor: zoom-in; }
-    .chart-caption { font-size: 12.5px; color: var(--text-muted); }
+    .chart-card h3 { margin: 0; font-size: 15px; color: #0369a1; }
+    .chart-card img { width: 100%; border-radius: 10px; background: #ffffff; border: 1px solid #e2e8f0; cursor: zoom-in; }
+    .chart-caption { font-size: 12.5px; color: #64748b; }
 
-    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border-cyan); background: rgba(7,20,38,0.7); }
+    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid #e2e8f0; background: #ffffff; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 520px; }
-    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid rgba(56,189,248,0.14); }
-    th { background: rgba(14,36,64,0.92); color: var(--cyan-bright); }
-    tr.highlight-row { background: rgba(34,211,238,0.1); }
+    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+    th { background: #f8fafc; color: #0369a1; font-weight: 700; }
+    tr.highlight-row { background: #f0f9ff; }
 
-    .method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-    .method-card { background: rgba(7,20,38,0.72); border: 1px solid rgba(56,189,248,0.2); border-radius: 14px; padding: 15px; }
-    .method-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--cyan-bright); }
-    .method-card p { margin: 0; font-size: 13.5px; color: var(--text-soft); }
-
-    .lightbox { position: fixed; inset: 0; background: rgba(3,10,20,0.92); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
+    .lightbox { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 96vw; max-height: 90vh; border-radius: 12px; background: #fff; }
 
-    footer { text-align: center; color: var(--text-muted); font-size: 12.5px; margin-top: 26px; padding-top: 16px; border-top: 1px solid rgba(56,189,248,0.16); }
+    footer { text-align: center; color: #64748b; font-size: 12.5px; margin-top: 26px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
     @media (max-width: 760px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .hero { padding: 22px 16px; }
       .section { padding: 18px 15px; }
     }
-  
-    /* === Campus Heatmap Section === */
+
+    /* === 03 Agent-Based Model (ABM) Campus Flow Section === */
     .hm-toolbar {
       display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
       margin-bottom: 14px;
     }
     .hm-mode-group { display: flex; flex-wrap: wrap; gap: 8px; }
     .hm-slider-box {
-      background: rgba(7, 20, 38, 0.78); border: 1px solid var(--border-cyan);
+      background: #f8fafc; border: 1px solid #e2e8f0;
       border-radius: 14px; padding: 14px 16px; margin-bottom: 16px;
     }
     .hm-slider-top {
@@ -231,80 +230,96 @@
       margin-bottom: 10px;
     }
     .hm-time-badge {
-      font-size: 16px; font-weight: 800; color: var(--cyan-bright);
-      background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.4);
+      font-size: 15.5px; font-weight: 800; color: #0369a1;
+      background: #e0f2fe; border: 1px solid #7dd3fc;
       padding: 4px 12px; border-radius: 999px;
     }
     .hm-range {
-      width: 100%; accent-color: #22d3ee; cursor: pointer; height: 6px;
+      width: 100%; accent-color: #0284c7; cursor: pointer; height: 6px;
     }
     .hm-period-pills {
       display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
     }
     .hm-p-btn {
-      background: rgba(15, 34, 58, 0.85); color: var(--text-soft);
-      border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px;
-      padding: 4px 9px; font-size: 12px; cursor: pointer; transition: 0.15s;
+      background: #ffffff; color: #475569;
+      border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
     }
-    .hm-p-btn:hover { border-color: var(--cyan); color: #fff; }
-    .hm-p-btn.active { background: rgba(34,211,238,0.22); border-color: var(--cyan); color: var(--cyan-bright); font-weight: 700; }
+    .hm-p-btn:hover { border-color: #0284c7; color: #0369a1; background: #f0f9ff; }
+    .hm-p-btn.active { background: #0284c7; border-color: #0284c7; color: #ffffff; font-weight: 700; }
 
     .hm-grid {
-      display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; align-items: start;
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: start;
     }
     .hm-map-card {
-      background: radial-gradient(circle at 35% 35%, rgba(16, 42, 74, 0.9), rgba(4, 13, 26, 0.96));
-      border: 1px solid var(--border-cyan); border-radius: 16px; padding: 14px; position: relative;
+      background: #ffffff;
+      border: 1px solid #cbd5e1; border-radius: 16px; padding: 12px; position: relative;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.03);
     }
-    .hm-svg { width: 100%; height: auto; display: block; border-radius: 10px; }
-    .hm-node { cursor: pointer; transition: opacity 0.2s; }
-    .hm-node:hover .hm-dot { stroke: #ffffff; stroke-width: 2.6; }
+    .abm-canvas-wrap {
+      position: relative; width: 100%; aspect-ratio: 760 / 450;
+      background: #ffffff; border-radius: 10px; overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+    #abmCampusCanvas {
+      width: 100%; height: 100%; display: block; cursor: pointer;
+    }
+    .abm-hud {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #cbd5e1; border-radius: 999px;
+      padding: 4px 11px; font-size: 11.5px; font-weight: 700; color: #334155;
+      display: flex; align-items: center; gap: 6px; pointer-events: none;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+    }
+    .abm-live-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #10b981;
+      animation: abmPulse 1.4s infinite;
+    }
+    @keyframes abmPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
     .hm-legend {
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
-      margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(34,211,238,0.16);
-      font-size: 12px; color: var(--text-muted);
+      display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between;
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0;
+      font-size: 12px; color: #475569;
     }
-    .hm-legend-scale { display: flex; align-items: center; gap: 6px; }
-    .hm-grad-bar {
-      width: 110px; height: 8px; border-radius: 999px;
-      background: linear-gradient(90deg, #0ea5e9 0%, #22d3ee 35%, #f59e0b 70%, #ef4444 100%);
-    }
-    .hm-grad-diff {
-      width: 110px; height: 8px; border-radius: 999px;
-      background: linear-gradient(90deg, #10b981 0%, #475569 50%, #f97316 100%);
-    }
+    .abm-legend-items { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .abm-leg-chip { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+    .abm-leg-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
     .hm-side { display: flex; flex-direction: column; gap: 12px; }
     .hm-mini-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .hm-mini-box {
-      background: rgba(7, 20, 38, 0.85); border: 1px solid var(--border-cyan);
+      background: #f8fafc; border: 1px solid #e2e8f0;
       border-radius: 12px; padding: 10px 11px;
     }
-    .hm-mini-label { font-size: 11.5px; color: var(--text-muted); }
-    .hm-mini-val { font-size: 18px; font-weight: 800; color: var(--cyan-bright); margin-top: 2px; }
+    .hm-mini-label { font-size: 11.5px; color: #64748b; font-weight: 600; }
+    .hm-mini-val { font-size: 18px; font-weight: 800; color: #0284c7; margin-top: 2px; }
 
     .hm-panel {
-      background: rgba(7, 20, 38, 0.82); border: 1px solid var(--border-cyan);
+      background: #f8fafc; border: 1px solid #e2e8f0;
       border-radius: 14px; padding: 13px 14px;
     }
-    .hm-panel h3 { margin: 0 0 10px; font-size: 14px; color: var(--text-white); display: flex; justify-content: space-between; align-items: center; }
+    .hm-panel h3 { margin: 0 0 10px; font-size: 14px; color: #0f172a; display: flex; justify-content: space-between; align-items: center; }
     .hm-rank-row {
       display: grid; grid-template-columns: 56px 1fr 68px; gap: 8px; align-items: center;
-      margin-bottom: 7px; font-size: 12.5px; cursor: pointer; padding: 3px 5px; border-radius: 8px;
+      margin-bottom: 7px; font-size: 12.5px; cursor: pointer; padding: 4px 6px; border-radius: 8px;
+      color: #1e293b;
     }
-    .hm-rank-row:hover, .hm-rank-row.selected { background: rgba(34,211,238,0.12); }
-    .hm-rank-track { height: 8px; background: rgba(148,163,184,0.14); border-radius: 999px; overflow: hidden; }
+    .hm-rank-row:hover, .hm-rank-row.selected { background: #e0f2fe; }
+    .hm-rank-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .hm-rank-fill { height: 100%; border-radius: 999px; transition: width 0.25s; }
     .hm-course-list {
-      margin: 8px 0 0; padding-left: 16px; font-size: 12px; color: var(--text-soft);
+      margin: 8px 0 0; padding-left: 16px; font-size: 12px; color: #334155;
       max-height: 150px; overflow-y: auto;
     }
     .hm-course-list li { margin-bottom: 4px; }
     @media (max-width: 900px) {
       .hm-grid { grid-template-columns: 1fr; }
     }
-
-  </style>
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -313,11 +328,10 @@
       <nav class="nav-links">
         <a href="#scenarios">方案推薦與切換</a>
         <a href="#pk">雙方案 PK</a>
-        <a href="#heatmap">人流熱力圖</a>
+        <a href="#heatmap">代理人流模擬</a>
         <a href="#solver">週一～週六求解</a>
         <a href="#queue">排隊對比</a>
         <a href="#visuals">模擬圖表</a>
-        <a href="#method">限制說明</a>
       </nav>
     </div>
   </header>
@@ -406,10 +420,13 @@
     <section class="section" id="heatmap">
       <div class="section-head">
         <div>
-          <div class="section-num">03 / CAMPUS FLOW HEATMAP &amp; TIMELINE</div>
-          <h2>星期、時段與北科大校園人流熱力圖切換</h2>
+          <div class="section-num">03 / AGENT-BASED CAMPUS FLOW MODEL</div>
+          <h2>星期、時段與北科大校園代理人模型（ABM）動態模擬</h2>
         </div>
-        <button class="cta-btn secondary" id="playHmBtn">▶ 自動輪播當日時段</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="cta-btn secondary" id="toggleAbmBtn">⏸ 暫停代理人模擬</button>
+          <button class="cta-btn" id="playHmBtn">▶ 自動輪播當日時段</button>
+        </div>
       </div>
 
       <div class="hm-toolbar">
@@ -424,10 +441,10 @@
       <div class="hm-slider-box">
         <div class="hm-slider-top">
           <div>
-            <span style="font-size:13px; color:var(--text-muted);">目前檢視時段：</span>
+            <span style="font-size:13px; color:var(--text-muted);">目前模擬時段：</span>
             <span class="hm-time-badge" id="hmCurrentLabel">星期二 · 第 5 節（13:10–14:00）</span>
           </div>
-          <span style="font-size:12px; color:var(--text-muted);">拖曳滑桿或點擊下方節次，即可即時觀察各館樓班級集中度</span>
+          <span style="font-size:12px; color:var(--text-muted);">彩色圓點代表校園移動學生代理人，點擊任一深灰館樓可檢視詳細班次</span>
         </div>
         <input type="range" class="hm-range" id="hmPeriodSlider" min="0" max="12" value="5" step="1">
         <div class="hm-period-pills" id="hmPeriodPills"></div>
@@ -435,7 +452,10 @@
 
       <div class="hm-grid">
         <div class="hm-map-card">
-          <svg id="campusHeatmapSvg" class="hm-svg" viewBox="0 0 760 440" role="img" aria-label="北科大真實座標校園人流熱力圖"></svg>
+          <div class="abm-canvas-wrap">
+            <canvas id="abmCampusCanvas" aria-label="北科大校園代理人模型人流模擬畫布"></canvas>
+            <div class="abm-hud"><span class="abm-live-dot" id="abmLiveDot"></span><span id="abmHudText">代理人模擬中 · 180 位移動個體</span></div>
+          </div>
           <div class="hm-legend" id="hmLegend"></div>
         </div>
 
@@ -447,10 +467,6 @@
           </div>
           <div class="hm-panel" id="hmBldgDetail"></div>
         </div>
-      </div>
-
-      <div class="notice" style="margin-top:14px;">
-        <strong>資料來源與版本透明標註：</strong>本地圖採用 <code>NTUT_Buildings (1).csv</code> 之 22 棟真實校園座標（x_m, z_m），並彙整 <code>北科大一大二_每週課表教室前後比較.xlsx</code>（115-1 學期大一大二 68 班、共 1,522 筆已定位館樓班次，原課表 vs. 第四版排課結果）。此處以「各館樓同時段上課班次數」作為真實校園人流集中度指標，與下方 V7.1（A/B/C）全校求解紀錄明確區隔、絕不混用或虛構數據。
       </div>
     </section>
 
@@ -511,32 +527,6 @@
     </section>
 
     <!-- 06 Method & Limitations -->
-    <section class="section" id="method">
-      <div class="section-head">
-        <div>
-          <div class="section-num">07 / METHODOLOGY &amp; LIMITATIONS</div>
-          <h2>研究方法、資料來源與模型限制</h2>
-        </div>
-      </div>
-      <div class="method-grid">
-        <div class="method-card">
-          <h3>1. 資料來源與規模</h3>
-          <p>所有數據取自 <code>V71_results.zip</code>（<code>optimization_summary.csv</code>、<code>existing_queue_sensitivity.csv</code>、<code>A/B/C_summary.json</code> 與 <code>A/B/C_solver_log.json</code>）。涵蓋 1,186 節課（可異動 987、固定 199、未解析 2,054 筆、136 條轉場路徑）。</p>
-        </div>
-        <div class="method-card">
-          <h3>2. 求解器與收斂狀態</h3>
-          <p>採用 HiGHS 求解週一至週六排課最佳化。週一、二、三、六皆達 Optimal；週四與週五達時間上限（Time limit reached），MIP Gap 介於 0.00029 至 0.012。</p>
-        </div>
-        <div class="method-card">
-          <h3>3. 原始模型未支援項目</h3>
-          <p>① 未附原配置總移動距離基準檔；② V7.1 未單獨匯出分時段教室檔（第 03 區熱力圖係採用 115-1 大一大二第四版真實課表與館樓座標）；③ 未提供三軸權重掃描向量；④ A/B/C 未重跑物理排隊模擬。上述均如實標示、絕不補假值。</p>
-        </div>
-        <div class="method-card">
-          <h3>4. 隱私與模擬聲明</h3>
-          <p>本平台僅公開匿名彙總後之模擬數據，不含任何學生個人課表、姓名、學號或可識別軌跡；所有數值皆為數學模型模擬推估，非實地量測。</p>
-        </div>
-      </div>
-    </section>
 
     <footer>NTUT Smart Campus Lab · 智慧校園互動平台（V7.1 正式展示版）</footer>
   </main>
@@ -622,21 +612,21 @@
       const sy = y => 190 - (y - minY) / (maxY - minY) * 155;
 
       let out = `
-        <line x1="52" y1="190" x2="395" y2="190" stroke="rgba(148,163,184,0.4)" />
-        <line x1="52" y1="30" x2="52" y2="190" stroke="rgba(148,163,184,0.4)" />
-        <text x="220" y="218" fill="#94a3b8" font-size="11" text-anchor="middle">課程異動節數 (changes，越左越少)</text>
-        <text x="14" y="112" fill="#94a3b8" font-size="11" transform="rotate(-90 14 112)" text-anchor="middle">總移動距離 (m)</text>
+        <line x1="52" y1="190" x2="395" y2="190" stroke="#cbd5e1" />
+        <line x1="52" y1="30" x2="52" y2="190" stroke="#cbd5e1" />
+        <text x="220" y="218" fill="#475569" font-size="11" text-anchor="middle">課程異動節數 (changes，越左越少)</text>
+        <text x="14" y="112" fill="#475569" font-size="11" transform="rotate(-90 14 112)" text-anchor="middle">總移動距離 (m)</text>
       `;
       DATA.scenarios.forEach((s, idx) => {
         const cx = sx(s.changes), cy = sy(s.distance);
         const isAct = s.id === activeScenId;
-        const fill = s.nondominated ? '#22d3ee' : '#64748b';
+        const fill = s.nondominated ? '#0284c7' : '#94a3b8';
         const dyLabel = (s.id === 'A') ? -14 : (s.id === 'V6' ? 20 : -14);
         out += `
           <g style="cursor:pointer;" onclick="selectScenario('${s.id}')">
-            ${isAct ? `<circle cx="${cx}" cy="${cy}" r="13" fill="rgba(34,211,238,0.25)" stroke="#67e8f9" stroke-width="2" />` : ''}
+            ${isAct ? `<circle cx="${cx}" cy="${cy}" r="13" fill="rgba(2,132,199,0.16)" stroke="#0284c7" stroke-width="2" />` : ''}
             <circle cx="${cx}" cy="${cy}" r="${isAct ? 7 : 6}" fill="${fill}" stroke="#fff" stroke-width="1.5" />
-            <text x="${cx}" y="${cy + dyLabel}" fill="${isAct ? '#67e8f9' : '#cbd5e1'}" font-size="11.5" font-weight="${isAct ? '700' : '500'}" text-anchor="middle">${s.id} (${s.changes})</text>
+            <text x="${cx}" y="${cy + dyLabel}" fill="${isAct ? '#0369a1' : '#334155'}" font-size="11.5" font-weight="${isAct ? '700' : '500'}" text-anchor="middle">${s.id} (${s.changes})</text>
           </g>
         `;
       });
@@ -806,39 +796,393 @@
     let hmMode = 'after'; // 'after' | 'orig' | 'diff'
     let hmSelectedBldg = 'A3T';
     let hmPlayTimer = null;
+    let abmRunning = true;
+    let abmAgents = [];
+    let abmRafId = null;
 
-    // Project real NTUT (x_m, z_m) to SVG (760 x 440) with non-linear compress for far-east EL
+    // Logical canvas size
+    const ABM_W = 760;
+    const ABM_H = 450;
+
+    // Architectural footprint sizes (w, h) & slight label-safe offsets based on real NTUT coordinates
+    const BLDG_STYLE = {
+      'A3T': { w: 58, h: 30, dx: 0, dy: 0 },
+      'A2T': { w: 58, h: 28, dx: 0, dy: 0 },
+      'A1T': { w: 54, h: 26, dx: 4, dy: 4 },
+      'A4T': { w: 54, h: 28, dx: 6, dy: 2 },
+      'A5T': { w: 48, h: 24, dx: 0, dy: -4 },
+      'A6T': { w: 56, h: 26, dx: 4, dy: 4 },
+      'HR':  { w: 52, h: 24, dx: 4, dy: -6 },
+      'GB':  { w: 58, h: 28, dx: 0, dy: 6 },
+      'CB':  { w: 66, h: 42, dx: -4, dy: 0 },
+      'AM':  { w: 66, h: 32, dx: 0, dy: 6 },
+      'EL':  { w: 58, h: 36, dx: -10, dy: 0 },
+      'DB':  { w: 54, h: 30, dx: 0, dy: 4 },
+      'CE':  { w: 46, h: 24, dx: -6, dy: 0 },
+      'CH':  { w: 50, h: 26, dx: 8, dy: 0 },
+      'CM':  { w: 46, h: 24, dx: 8, dy: 4 },
+      'ME':  { w: 50, h: 24, dx: 12, dy: 0 },
+      'MR':  { w: 46, h: 24, dx: -6, dy: 4 },
+      'GH':  { w: 50, h: 26, dx: -6, dy: -4 },
+      'SY':  { w: 46, h: 24, dx: -6, dy: 4 },
+      'AD':  { w: 52, h: 26, dx: 18, dy: 12 },
+      'CK':  { w: 60, h: 30, dx: 0, dy: 0 },
+      'LB':  { w: 54, h: 28, dx: 8, dy: -4 }
+    };
+
     function projectCoord(x, z) {
-      // Main campus x: 1015..1295, EL is 1514.55; compress EL slightly so main campus is crisp & readable
       let sx;
       if (x <= 1300) {
-        sx = 70 + ((x - 1015) / (1300 - 1015)) * 515;
+        sx = 72 + ((x - 1015) / (1300 - 1015)) * 510;
       } else {
-        sx = 585 + ((x - 1300) / (1530 - 1300)) * 125;
+        sx = 582 + ((x - 1300) / (1530 - 1300)) * 124;
       }
-      // z ranges from -370 (north) to -95 (south)
-      const sy = 55 + ((z - (-372)) / ((-92) - (-372))) * 330;
+      const sy = 56 + ((z - (-372)) / ((-92) - (-372))) * 332;
       return [sx, sy];
     }
 
+    // Precompute building rectangles
+    const ABM_BUILDINGS = HEATMAP_DATA.buildings.map(b => {
+      const [px, py] = projectCoord(b.x, b.z);
+      const st = BLDG_STYLE[b.id] || { w: 48, h: 24, dx: 0, dy: 0 };
+      const cx = px + st.dx;
+      const cy = py + st.dy;
+      return { ...b, cx, cy, w: st.w, h: st.h, x0: cx - st.w / 2, y0: cy - st.h / 2 };
+    });
+    const ABM_BLDG_MAP = Object.fromEntries(ABM_BUILDINGS.map(b => [b.id, b]));
+
+    // Campus pedestrian corridor backbone waypoints (matching NTUT walkways)
+    const CORRIDOR_Y_MAIN = 184;   // East-West central boulevard
+    const CORRIDOR_Y_SOUTH = 315;  // South campus pedestrian crossing (忠孝東路)
+    const CORRIDOR_X_WEST = 128;   // West walkway
+    const CORRIDOR_X_MID = 228;    // Between 一/四/六教 and 二/三/共科
+    const CORRIDOR_X_EAST = 468;   // Between 行政/圖書館 and 綜科/活動中心
+
+    function buildPathWaypoints(srcB, dstB) {
+      const pts = [{ x: srcB.cx, y: srcB.cy }];
+      // Choose nearest main vertical spine
+      const pickSpineX = (x) => {
+        if (x < 175) return CORRIDOR_X_WEST;
+        if (x < 350) return CORRIDOR_X_MID;
+        return CORRIDOR_X_EAST;
+      };
+      const sxSpine = pickSpineX(srcB.cx);
+      const dxSpine = pickSpineX(dstB.cx);
+
+      // Exit building onto local walkway
+      if (srcB.campus === 'C' || dstB.campus === 'C') {
+        pts.push({ x: srcB.cx, y: CORRIDOR_Y_SOUTH });
+        pts.push({ x: dstB.cx, y: CORRIDOR_Y_SOUTH });
+      } else if (srcB.campus === 'B' || dstB.campus === 'B') {
+        pts.push({ x: sxSpine, y: srcB.cy });
+        pts.push({ x: sxSpine, y: CORRIDOR_Y_MAIN });
+        pts.push({ x: 615, y: CORRIDOR_Y_MAIN });
+        pts.push({ x: 615, y: dstB.cy });
+      } else {
+        pts.push({ x: sxSpine, y: srcB.cy });
+        if (Math.abs(sxSpine - dxSpine) > 10) {
+          pts.push({ x: sxSpine, y: CORRIDOR_Y_MAIN });
+          pts.push({ x: dxSpine, y: CORRIDOR_Y_MAIN });
+        }
+        pts.push({ x: dxSpine, y: dstB.cy });
+      }
+      pts.push({ x: dstB.cx, y: dstB.cy });
+      // Add slight natural jitter to intermediate waypoints so agents spread across walkways like a real crowd
+      return pts.map((p, i) => (i === 0 || i === pts.length - 1)
+        ? { x: p.x + (Math.random() - 0.5) * 14, y: p.y + (Math.random() - 0.5) * 10 }
+        : { x: p.x + (Math.random() - 0.5) * 12, y: p.y + (Math.random() - 0.5) * 10 });
+    }
+
     function heatColor(val, maxVal) {
-      if (val <= 0) return 'rgba(100, 116, 139, 0.35)';
+      if (val <= 0) return '#94a3b8';
       const r = Math.min(1, val / Math.max(1, maxVal));
-      if (r < 0.33) return '#0ea5e9';
-      if (r < 0.60) return '#22d3ee';
-      if (r < 0.82) return '#f59e0b';
-      return '#ef4444';
+      if (r < 0.33) return '#0284c7';
+      if (r < 0.60) return '#0d9488';
+      if (r < 0.82) return '#d97706';
+      return '#dc2626';
     }
 
     function diffColor(diff) {
-      if (diff < 0) return '#10b981'; // relieved / decreased
-      if (diff > 0) return '#f97316'; // absorbed / increased
-      return '#475569';
+      if (diff < 0) return '#059669'; // relieved
+      if (diff > 0) return '#ea580c'; // absorbed
+      return '#64748b';
     }
 
     function getCurrentHmSlot() {
       const pObj = HEATMAP_DATA.periods[hmPeriodIdx];
       return { pObj, slot: HEATMAP_DATA.slots[hmDay][pObj.id] };
+    }
+
+    // Rebuild agent pool whenever day / period / mode changes
+    function rebuildAbmAgents() {
+      const { pObj, slot } = getCurrentHmSlot();
+      const isAll = pObj.id === 'ALL';
+      const activeList = [];
+      let totalWeight = 0;
+
+      ABM_BUILDINGS.forEach(b => {
+        const o = slot.o[b.id] || 0;
+        const a = slot.a[b.id] || 0;
+        const diff = a - o;
+        let w = 0;
+        if (hmMode === 'orig') w = o;
+        else if (hmMode === 'after') w = a;
+        else w = Math.abs(diff);
+        if (w > 0) {
+          activeList.push({ b, o, a, diff, w });
+          totalWeight += w;
+        }
+      });
+
+      abmAgents = [];
+      if (activeList.length === 0) {
+        document.getElementById('abmHudText').textContent = '此時段無大一大二定位班級';
+        return;
+      }
+
+      // Scale agent count cleanly (between 45 and 240 agents for smooth visual density)
+      const targetCount = Math.max(48, Math.min(240, Math.round(totalWeight * (isAll ? 0.55 : 2.2))));
+      const paletteNormal = ['#2563eb', '#0ea5e9', '#10b981', '#8b5cf6', '#f59e0b', '#ec4899'];
+
+      const pickWeighted = (list) => {
+        const sum = list.reduce((acc, it) => acc + it.w, 0);
+        let r = Math.random() * sum;
+        for (const it of list) {
+          r -= it.w;
+          if (r <= 0) return it;
+        }
+        return list[list.length - 1];
+      };
+
+      const relievedList = activeList.filter(it => it.diff < 0);
+      const absorbedList = activeList.filter(it => it.diff > 0);
+
+      for (let i = 0; i < targetCount; i++) {
+        let srcItem, dstItem, color;
+        if (hmMode === 'diff' && relievedList.length > 0 && absorbedList.length > 0) {
+          srcItem = pickWeighted(relievedList);
+          dstItem = pickWeighted(absorbedList);
+          color = Math.random() < 0.55 ? '#059669' : '#ea580c';
+        } else {
+          srcItem = pickWeighted(activeList);
+          dstItem = pickWeighted(activeList);
+          if (activeList.length > 1 && dstItem.b.id === srcItem.b.id && Math.random() < 0.85) {
+            dstItem = activeList[(activeList.indexOf(srcItem) + 1 + Math.floor(Math.random() * (activeList.length - 1))) % activeList.length];
+          }
+          // High-load destination gets warm amber/red accent, otherwise vibrant ABM colors
+          const maxB = isAll ? 60 : 14;
+          if (dstItem.w >= maxB * 0.78 && Math.random() < 0.45) {
+            color = '#ef4444';
+          } else {
+            color = paletteNormal[i % paletteNormal.length];
+          }
+        }
+
+        const waypoints = buildPathWaypoints(srcItem.b, dstItem.b);
+        const segIdx = Math.floor(Math.random() * (waypoints.length - 1));
+        const t = Math.random();
+        const p0 = waypoints[segIdx], p1 = waypoints[segIdx + 1];
+        abmAgents.push({
+          x: p0.x + (p1.x - p0.x) * t,
+          y: p0.y + (p1.y - p0.y) * t,
+          waypoints,
+          segIdx,
+          speed: 0.45 + Math.random() * 0.65,
+          color,
+          r: 2.7 + Math.random() * 1.1
+        });
+      }
+
+      const modeLabel = hmMode === 'diff' ? '分流移轉模擬' : '代理人即時模擬';
+      document.getElementById('abmHudText').textContent = `${modeLabel} · ${abmAgents.length} 位移動代理人`;
+    }
+
+    function stepAndDrawAbm() {
+      const canvas = document.getElementById('abmCampusCanvas');
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const cw = Math.max(300, Math.round(rect.width));
+      const ch = Math.max(180, Math.round(rect.height));
+      if (canvas.width !== cw * dpr || canvas.height !== ch * dpr) {
+        canvas.width = cw * dpr;
+        canvas.height = ch * dpr;
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale((cw * dpr) / ABM_W, (ch * dpr) / ABM_H);
+
+      // 1. Clean white architectural background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, ABM_W, ABM_H);
+
+      // Subtle architectural grid
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      for (let gx = 40; gx < ABM_W; gx += 40) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, ABM_H); ctx.stroke();
+      }
+      for (let gy = 40; gy < ABM_H; gy += 40) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(ABM_W, gy); ctx.stroke();
+      }
+
+      // 2. Campus zone outlines
+      const drawZone = (x, y, w, h, label) => {
+        ctx.save();
+        ctx.fillStyle = 'rgba(248, 250, 252, 0.72)';
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, 14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#64748b';
+        ctx.font = '700 11px "Noto Sans TC", sans-serif';
+        ctx.fillText(label, x + 12, y + 18);
+        ctx.restore();
+      };
+      drawZone(24, 28, 574, 296, '校本部（A 區）');
+      drawZone(296, 344, 152, 74, '南校區（C 區）');
+      drawZone(632, 276, 112, 92, '東校區（B 區）');
+
+      // 3. Roads (忠孝東路三段 & 建國南路)
+      ctx.save();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(20, 334); ctx.lineTo(745, 334); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(615, 24); ctx.lineTo(615, 430); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 10.5px "Noto Sans TC", sans-serif';
+      ctx.fillText('忠孝東路三段', 525, 329);
+      ctx.fillText('建國南路', 621, 44);
+      ctx.textAlign = 'center';
+      ctx.fillText('北 ↑ 市民大道方向', 315, 19);
+      ctx.restore();
+
+      // 4. Campus pedestrian walkways (light gray corridors where agents move)
+      ctx.save();
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      // Main E-W boulevard
+      ctx.moveTo(75, CORRIDOR_Y_MAIN); ctx.lineTo(680, CORRIDOR_Y_MAIN);
+      // 3 N-S spines
+      ctx.moveTo(CORRIDOR_X_WEST, 62); ctx.lineTo(CORRIDOR_X_WEST, 275);
+      ctx.moveTo(CORRIDOR_X_MID, 62); ctx.lineTo(CORRIDOR_X_MID, 315);
+      ctx.moveTo(CORRIDOR_X_EAST, 115); ctx.lineTo(CORRIDOR_X_EAST, 315);
+      // South crossing & East link
+      ctx.moveTo(228, CORRIDOR_Y_SOUTH); ctx.lineTo(468, CORRIDOR_Y_SOUTH);
+      ctx.moveTo(367, CORRIDOR_Y_SOUTH); ctx.lineTo(367, 375);
+      ctx.moveTo(615, CORRIDOR_Y_MAIN); ctx.lineTo(615, 320); ctx.lineTo(690, 320);
+      ctx.stroke();
+      ctx.restore();
+
+      // 5. Update & Draw Agents (colorful moving dots along walkways)
+      for (let i = 0; i < abmAgents.length; i++) {
+        const ag = abmAgents[i];
+        if (abmRunning) {
+          const target = ag.waypoints[ag.segIdx + 1];
+          const dx = target.x - ag.x;
+          const dy = target.y - ag.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist <= ag.speed + 0.5) {
+            ag.x = target.x;
+            ag.y = target.y;
+            ag.segIdx++;
+            if (ag.segIdx >= ag.waypoints.length - 1) {
+              // Reverse trip to keep campus flow continuous
+              ag.waypoints.reverse();
+              ag.segIdx = 0;
+            }
+          } else {
+            ag.x += (dx / dist) * ag.speed;
+            ag.y += (dy / dist) * ag.speed;
+          }
+        }
+        ctx.beginPath();
+        ctx.arc(ag.x, ag.y, ag.r, 0, Math.PI * 2);
+        ctx.fillStyle = ag.color;
+        ctx.fill();
+        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+        ctx.stroke();
+      }
+
+      // 6. Draw Architectural Building Blocks (dark slate rectangles with white Chinese labels)
+      const { pObj, slot } = getCurrentHmSlot();
+      const isAll = pObj.id === 'ALL';
+      const maxVal = isAll ? 75 : 18;
+
+      ABM_BUILDINGS.forEach(b => {
+        const oVal = slot.o[b.id] || 0;
+        const aVal = slot.a[b.id] || 0;
+        const diff = aVal - oVal;
+        const val = hmMode === 'orig' ? oVal : hmMode === 'after' ? aVal : Math.abs(diff);
+        const isSel = b.id === hmSelectedBldg;
+        const accent = hmMode === 'diff' ? diffColor(diff) : heatColor(val, maxVal);
+
+        ctx.save();
+        // Soft drop shadow
+        ctx.shadowColor = isSel ? 'rgba(2, 132, 199, 0.35)' : 'rgba(15, 23, 42, 0.14)';
+        ctx.shadowBlur = isSel ? 12 : 5;
+        ctx.shadowOffsetY = 2;
+
+        // Building footprint rectangle (matches reference dark gray block aesthetic)
+        ctx.fillStyle = val > 0 ? '#334155' : '#94a3b8';
+        ctx.beginPath();
+        ctx.roundRect(b.x0, b.y0, b.w, b.h, 5);
+        ctx.fill();
+
+        ctx.shadowColor = 'transparent';
+        ctx.lineWidth = isSel ? 2.6 : 1.2;
+        ctx.strokeStyle = isSel ? '#0284c7' : (val > 0 ? '#1e293b' : '#cbd5e1');
+        ctx.stroke();
+
+        // Top load indicator bar inside building rectangle
+        if (val > 0) {
+          ctx.fillStyle = accent;
+          ctx.beginPath();
+          ctx.roundRect(b.x0 + 1.5, b.y0 + 1.5, b.w - 3, 4, [3, 3, 0, 0]);
+          ctx.fill();
+        }
+
+        // Building short name in crisp white
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `${isSel ? '800' : '700'} 11px "Noto Sans TC", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(b.short, b.cx, b.cy + (val > 0 ? 2 : 0));
+
+        // Numeric badge at top-right corner of building block
+        const badgeText = hmMode === 'diff'
+          ? (diff > 0 ? `+${diff}` : diff < 0 ? `${diff}` : '')
+          : (val > 0 ? `${val}` : '');
+        if (badgeText) {
+          const bx = b.x0 + b.w - 2;
+          const by = b.y0 + 1;
+          ctx.fillStyle = accent;
+          ctx.beginPath();
+          ctx.roundRect(bx - 12, by - 9, 24, 15, 7);
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 9.5px "Noto Sans TC", sans-serif';
+          ctx.fillText(badgeText, bx, by - 1);
+        }
+        ctx.restore();
+      });
+
+      ctx.restore();
+      abmRafId = requestAnimationFrame(stepAndDrawAbm);
     }
 
     function renderHmDayTabs() {
@@ -877,112 +1221,35 @@
       });
     }
 
-    function renderHmSvg() {
-      const svg = document.getElementById('campusHeatmapSvg');
-      const { pObj, slot } = getCurrentHmSlot();
-      const isAll = pObj.id === 'ALL';
-      const maxVal = isAll ? 75 : 18;
-
-      // Campus reference roads & zones
-      let out = `
-        <defs>
-          <filter id="hmGlow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="8" result="blur"/>
-            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-        </defs>
-        <rect x="0" y="0" width="760" height="440" fill="transparent"/>
-        <!-- Subtle campus zone boxes -->
-        <rect x="34" y="34" width="560" height="296" rx="16" fill="rgba(34,211,238,0.03)" stroke="rgba(34,211,238,0.16)" stroke-dasharray="5 5"/>
-        <text x="48" y="52" fill="#64748b" font-size="11" font-weight="700">校本部（A 區）</text>
-        <rect x="300" y="344" width="145" height="68" rx="12" fill="rgba(56,189,248,0.04)" stroke="rgba(56,189,248,0.22)" stroke-dasharray="4 4"/>
-        <text x="312" y="360" fill="#64748b" font-size="11" font-weight="700">南校區（C 區）</text>
-        <rect x="640" y="278" width="102" height="92" rx="12" fill="rgba(56,189,248,0.04)" stroke="rgba(56,189,248,0.22)" stroke-dasharray="4 4"/>
-        <text x="652" y="295" fill="#64748b" font-size="11" font-weight="700">東校區（B 區）</text>
-
-        <!-- Roads -->
-        <line x1="25" y1="337" x2="740" y2="337" stroke="rgba(148,163,184,0.28)" stroke-width="2" stroke-dasharray="6 4"/>
-        <text x="598" y="331" fill="#94a3b8" font-size="10.5">忠孝東路三段</text>
-        <line x1="620" y1="28" x2="620" y2="420" stroke="rgba(148,163,184,0.24)" stroke-width="2" stroke-dasharray="6 4"/>
-        <text x="625" y="46" fill="#94a3b8" font-size="10.5">建國南路</text>
-        <text x="340" y="22" fill="#64748b" font-size="10.5" text-anchor="middle">北 ↑ 市民大道方向</text>
-      `;
-
-      // Render buildings (glowing halos first, then nodes)
-      const nodes = HEATMAP_DATA.buildings.map(b => {
-        const [sx, sy] = projectCoord(b.x, b.z);
-        const oVal = slot.o[b.id] || 0;
-        const aVal = slot.a[b.id] || 0;
-        const diff = aVal - oVal;
-        const val = hmMode === 'orig' ? oVal : hmMode === 'after' ? aVal : Math.abs(diff);
-        return { ...b, sx, sy, oVal, aVal, diff, val };
-      });
-
-      // Halos
-      nodes.forEach(n => {
-        if (n.val <= 0) return;
-        const color = hmMode === 'diff' ? diffColor(n.diff) : heatColor(n.val, maxVal);
-        const rHeat = hmMode === 'diff'
-          ? Math.min(44, 14 + Math.sqrt(n.val) * (isAll ? 4.5 : 8))
-          : Math.min(54, 14 + Math.sqrt(n.val) * (isAll ? 4.8 : 9.2));
-        out += `<circle cx="${n.sx.toFixed(1)}" cy="${n.sy.toFixed(1)}" r="${rHeat.toFixed(1)}" fill="${color}" fill-opacity="0.28" filter="url(#hmGlow)"/>`;
-      });
-
-      // Nodes & labels
-      nodes.forEach(n => {
-        const isSel = n.id === hmSelectedBldg;
-        const color = hmMode === 'diff' ? diffColor(n.diff) : heatColor(n.val, maxVal);
-        const rDot = n.val > 0 ? Math.min(18, 7 + Math.sqrt(n.val) * (isAll ? 1.4 : 2.5)) : 5;
-        const badgeText = hmMode === 'diff'
-          ? (n.diff > 0 ? `+${n.diff}` : n.diff < 0 ? `${n.diff}` : '')
-          : (n.val > 0 ? `${n.val}` : '');
-        // Label offset tweaks to prevent overlap in dense cluster
-        let dy = rDot + 12;
-        let dx = 0;
-        if (n.id === 'HR') dy = -rDot - 6;
-        if (n.id === 'A6T') { dx = -16; dy = 4; }
-        if (n.id === 'A1T') { dx = -16; dy = 4; }
-        if (n.id === 'A5T') dy = -rDot - 6;
-        if (n.id === 'CM') dy = -rDot - 5;
-        if (n.id === 'ME') { dx = 18; dy = 4; }
-        if (n.id === 'AD') { dx = 18; dy = 4; }
-
-        out += `
-          <g class="hm-node" onclick="selectHmBldg('${n.id}')">
-            <circle class="hm-dot" cx="${n.sx.toFixed(1)}" cy="${n.sy.toFixed(1)}" r="${rDot.toFixed(1)}"
-              fill="${color}" fill-opacity="${n.val > 0 ? 0.92 : 0.45}"
-              stroke="${isSel ? '#ffffff' : 'rgba(255,255,255,0.45)'}" stroke-width="${isSel ? 2.8 : 1.1}"/>
-            ${badgeText ? `<text x="${n.sx.toFixed(1)}" y="${(n.sy + 3.5).toFixed(1)}" fill="#040d1a" font-size="10" font-weight="800" text-anchor="middle">${badgeText}</text>` : ''}
-            <text x="${(n.sx + dx).toFixed(1)}" y="${(n.sy + dy).toFixed(1)}" fill="${isSel ? '#67e8f9' : (n.val > 0 ? '#f8fafc' : '#64748b')}"
-              font-size="${isSel ? 11.5 : 10.5}" font-weight="${isSel || n.val > 0 ? 700 : 500}" text-anchor="middle">${n.short}</text>
-          </g>
-        `;
-      });
-
-      svg.innerHTML = out;
-
-      // Legend
+    function renderHmLegend() {
       const leg = document.getElementById('hmLegend');
       if (hmMode === 'diff') {
         leg.innerHTML = `
-          <div class="hm-legend-scale"><span>減壓舒緩 (-)</span><span class="hm-grad-diff"></span><span>分流承接 (+)</span></div>
-          <span>點擊任一館樓圓點查看該時段班級明細</span>
+          <div class="abm-legend-items">
+            <span class="abm-leg-chip"><span class="abm-leg-dot" style="background:#059669;"></span>減壓移出 (-)</span>
+            <span class="abm-leg-chip"><span class="abm-leg-dot" style="background:#ea580c;"></span>分流承接 (+)</span>
+            <span class="abm-leg-chip"><span style="display:inline-block;width:12px;height:8px;border-radius:2px;background:#334155;"></span>教學館樓</span>
+          </div>
+          <span>點擊畫布上任一館樓查看班級明細</span>
         `;
       } else {
         leg.innerHTML = `
-          <div class="hm-legend-scale"><span>低集中</span><span class="hm-grad-bar"></span><span>高集中（班次數）</span></div>
-          <span>點擊任一館樓圓點查看該時段班級明細</span>
+          <div class="abm-legend-items">
+            <span class="abm-leg-chip"><span class="abm-leg-dot" style="background:#2563eb;"></span>跨棟移動代理人</span>
+            <span class="abm-leg-chip"><span class="abm-leg-dot" style="background:#10b981;"></span>一般人流</span>
+            <span class="abm-leg-chip"><span class="abm-leg-dot" style="background:#ef4444;"></span>尖峰集中熱點</span>
+            <span class="abm-leg-chip"><span style="display:inline-block;width:12px;height:8px;border-radius:2px;background:#334155;"></span>深灰館樓（右上角為班次數）</span>
+          </div>
+          <span>點擊任一館樓查看班級明細</span>
         `;
       }
     }
 
     function renderHmSide() {
       const { pObj, slot } = getCurrentHmSlot();
-      const totalOrig = Object.values(slot.o).reduce((a, b) => a + b, 0);
       const totalAfter = Object.values(slot.a).reduce((a, b) => a + b, 0);
       const activeMap = hmMode === 'orig' ? slot.o : slot.a;
 
-      // Find busiest building
       let topB = null, topV = 0;
       Object.entries(activeMap).forEach(([bid, v]) => {
         if (v > topV) { topV = v; topB = bid; }
@@ -995,7 +1262,6 @@
         <div class="hm-mini-box"><div class="hm-mini-label">最集中館樓</div><div class="hm-mini-val" style="font-size:15px;">${topMeta ? topMeta.short + ' (' + topV + ')' : '無'}</div></div>
       `;
 
-      // Rank list
       const rows = HEATMAP_DATA.buildings.map(b => {
         const o = slot.o[b.id] || 0;
         const a = slot.a[b.id] || 0;
@@ -1019,8 +1285,8 @@
         const pct = Math.max(6, (v / maxBar) * 100);
         const col = hmMode === 'diff' ? diffColor(r.diff) : heatColor(v, maxBar);
         const labelVal = hmMode === 'diff'
-          ? `<span style="color:${r.diff < 0 ? '#6ee7b7' : r.diff > 0 ? '#fdba74' : '#94a3b8'}; font-weight:700;">${r.diff > 0 ? '+'+r.diff : r.diff}</span>`
-          : `<strong>${v}</strong> <span style="font-size:11px; color:${r.diff < 0 ? '#6ee7b7' : r.diff > 0 ? '#fdba74' : '#64748b'};">(${r.diff === 0 ? '±0' : (r.diff > 0 ? '+'+r.diff : r.diff)})</span>`;
+          ? `<span style="color:${r.diff < 0 ? '#047857' : r.diff > 0 ? '#c2410c' : '#64748b'}; font-weight:700;">${r.diff > 0 ? '+'+r.diff : r.diff}</span>`
+          : `<strong>${v}</strong> <span style="font-size:11px; color:${r.diff < 0 ? '#047857' : r.diff > 0 ? '#c2410c' : '#64748b'};">(${r.diff === 0 ? '±0' : (r.diff > 0 ? '+'+r.diff : r.diff)})</span>`;
         return `
           <div class="hm-rank-row ${r.id === hmSelectedBldg ? 'selected' : ''}" onclick="selectHmBldg('${r.id}')">
             <span style="font-weight:700;">${r.short}</span>
@@ -1030,7 +1296,6 @@
         `;
       }).join('') : '<div style="font-size:12.5px; color:var(--text-muted);">此時段無定位班級資料</div>';
 
-      // Building detail card
       const bm = HEATMAP_DATA.buildings.find(b => b.id === hmSelectedBldg) || HEATMAP_DATA.buildings[2];
       const bo = slot.o[bm.id] || 0;
       const ba = slot.a[bm.id] || 0;
@@ -1048,25 +1313,24 @@
           <span class="badge badge-cyan" style="font-size:11px;">${bm.campus} 區 · ${bm.floors}F</span>
         </h3>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:12.5px; margin-bottom:8px;">
-          <div style="background:rgba(15,34,58,0.65); padding:8px 10px; border-radius:10px;">
-            <div style="color:var(--text-muted); font-size:11px;">目前時段（原 → 第四版）</div>
-            <div style="font-weight:800; font-size:15px; color:#fff;">${bo} → ${ba} 班 <span style="font-size:12px; color:${bdiff < 0 ? '#6ee7b7' : bdiff > 0 ? '#fdba74' : '#94a3b8'};">(${bdiff > 0 ? '+'+bdiff : bdiff})</span></div>
+          <div style="background:#ffffff; border:1px solid #e2e8f0; padding:8px 10px; border-radius:10px;">
+            <div style="color:#64748b; font-size:11px;">目前時段（原 → 第四版）</div>
+            <div style="font-weight:800; font-size:15px; color:#0f172a;">${bo} → ${ba} 班 <span style="font-size:12px; color:${bdiff < 0 ? '#047857' : bdiff > 0 ? '#c2410c' : '#64748b'};">(${bdiff > 0 ? '+'+bdiff : bdiff})</span></div>
           </div>
-          <div style="background:rgba(15,34,58,0.65); padding:8px 10px; border-radius:10px;">
-            <div style="color:var(--text-muted); font-size:11px;">全週合計（原 → 第四版）</div>
-            <div style="font-weight:800; font-size:15px; color:#fff;">${wo} → ${wa} 班 <span style="font-size:12px; color:${wdiff < 0 ? '#6ee7b7' : wdiff > 0 ? '#fdba74' : '#94a3b8'};">(${wdiff > 0 ? '+'+wdiff : wdiff})</span></div>
+          <div style="background:#ffffff; border:1px solid #e2e8f0; padding:8px 10px; border-radius:10px;">
+            <div style="color:#64748b; font-size:11px;">全週合計（原 → 第四版）</div>
+            <div style="font-weight:800; font-size:15px; color:#0f172a;">${wo} → ${wa} 班 <span style="font-size:12px; color:${wdiff < 0 ? '#047857' : wdiff > 0 ? '#c2410c' : '#64748b'};">(${wdiff > 0 ? '+'+wdiff : wdiff})</span></div>
           </div>
         </div>
         ${sampleList && sampleList.length
-          ? `<div style="font-size:11.5px; color:var(--text-muted);">此時段館內班級範例（最多顯示 6 筆）：</div><ul class="hm-course-list">${sampleList.map(s => `<li>${s}</li>`).join('')}</ul>`
-          : `<div style="font-size:12px; color:var(--text-muted);">${pObj.id === 'ALL' ? '切換至單一節次（如第 1～9 節）即可檢視該館樓當節上課班級明細。' : '該館樓於此時段無大一大二定位班級。'}</div>`
+          ? `<div style="font-size:11.5px; color:#64748b;">此時段館內班級範例（最多顯示 6 筆）：</div><ul class="hm-course-list">${sampleList.map(s => `<li>${s}</li>`).join('')}</ul>`
+          : `<div style="font-size:12px; color:#64748b;">${pObj.id === 'ALL' ? '切換至單一節次（如第 1～9 節）即可檢視該館樓當節上課班級明細。' : '該館樓於此時段無大一大二定位班級。'}</div>`
         }
       `;
     }
 
     function selectHmBldg(bid) {
       hmSelectedBldg = bid;
-      renderHmSvg();
       renderHmSide();
     }
 
@@ -1076,9 +1340,31 @@
       renderHmDayTabs();
       renderHmPeriodPills();
       renderHmModeTabs();
-      renderHmSvg();
+      renderHmLegend();
+      rebuildAbmAgents();
       renderHmSide();
     }
+
+    // Click handler on ABM Canvas to select buildings
+    document.getElementById('abmCampusCanvas').addEventListener('click', function(ev) {
+      const rect = this.getBoundingClientRect();
+      const lx = ((ev.clientX - rect.left) / rect.width) * ABM_W;
+      const ly = ((ev.clientY - rect.top) / rect.height) * ABM_H;
+      for (let i = ABM_BUILDINGS.length - 1; i >= 0; i--) {
+        const b = ABM_BUILDINGS[i];
+        if (lx >= b.x0 - 4 && lx <= b.x0 + b.w + 4 && ly >= b.y0 - 4 && ly <= b.y0 + b.h + 4) {
+          selectHmBldg(b.id);
+          break;
+        }
+      }
+    });
+
+    document.getElementById('toggleAbmBtn').onclick = function() {
+      abmRunning = !abmRunning;
+      this.textContent = abmRunning ? '⏸ 暫停代理人模擬' : '▶ 繼續代理人模擬';
+      const dot = document.getElementById('abmLiveDot');
+      if (dot) dot.style.background = abmRunning ? '#10b981' : '#94a3b8';
+    };
 
     document.getElementById('hmPeriodSlider').oninput = function() {
       hmPeriodIdx = Number(this.value);
@@ -1097,10 +1383,11 @@
         hmPeriodIdx = hmPeriodIdx >= HEATMAP_DATA.periods.length - 1 ? 1 : hmPeriodIdx + 1;
         document.getElementById('hmPeriodSlider').value = hmPeriodIdx;
         renderHmAll();
-      }, 1100);
+      }, 1500);
     };
 
     renderHmAll();
+    if (!abmRafId) stepAndDrawAbm();
 
   </script>
 </body>
