@@ -1,0 +1,261 @@
+{
+  "source": "NTUT 智慧校園教室配置研究 V7.1（來源檔：V71_results.zip 內 optimization_summary.csv、existing_queue_sensitivity.csv、A/B/C_summary.json、A/B/C_solver_log.json）",
+  "method": "1. 模型與資料範圍：共 1,186 節課（可異動 987 節、固定 199 節、未解析 2,054 筆、136 條轉場路徑），使用 HiGHS 求解週一至週六之最佳化排課（週四、週五達時間上限，MIP Gap 介於 0.00029 至 0.012）。2. 權重配對限制：V7.1 原始檔案未提供「移動效率／壅塞改善／公平性」三軸權重向量，依規格停用權重配對，請直接透過「實際方案」選單切換比較。3. 熱力圖與時段限制：V7.1 僅提供全週彙總分析圖（tradeoff.png、queue_sensitivity.png），未產出分星期、分時段之校園人流熱力圖，故不虛構逐時動畫。4. 排隊敏感度限制：existing_queue_sensitivity.csv 僅含 original、V5、V6 之三種到達率（0.50、0.75、1.00）排隊模擬數據，A/B/C 方案未重新執行物理排隊模擬。",
+  "scenarios": [
+    {
+      "id": "V71_C",
+      "label": "V7.1 方案 C（柏拉圖非支配解・最少異動 210 節）",
+      "metrics": [
+        {
+          "label": "教室重疊衝突格數（overlap cells）",
+          "unit": "格",
+          "before": 85,
+          "after": 0
+        },
+        {
+          "label": "異動課程節數（changes）",
+          "unit": "節",
+          "before": 0,
+          "after": 210
+        },
+        {
+          "label": "容量不足課程數（shortfalls，原配置未提供基準）",
+          "unit": "節",
+          "before": 7,
+          "after": 7
+        },
+        {
+          "label": "優化後總移動距離（原配置基準檔未附於 V71 壓縮包）",
+          "unit": "m",
+          "before": 3834.78,
+          "after": 3834.78
+        },
+        {
+          "label": "移動距離改善班級數（improved cohorts）",
+          "unit": "班",
+          "before": 0,
+          "after": 29
+        },
+        {
+          "label": "移動距離惡化班級數（worse cohorts）",
+          "unit": "班",
+          "before": 0,
+          "after": 0
+        }
+      ],
+      "frames": [
+        {
+          "day": "全週彙總",
+          "time": "權衡分析",
+          "before": "assets/tradeoff.png",
+          "after": "assets/queue_sensitivity.png",
+          "note": "【模型限制】V7.1 原始輸出未包含「星期／時段逐時校園人流熱力圖」圖層，故不製作假時間動畫。此處顯示 V7.1 實際產出之多目標權衡圖（左）與排隊敏感度分析圖（右），皆為模擬結果非實測。"
+        }
+      ]
+    },
+    {
+      "id": "V71_A",
+      "label": "V7.1 方案 A（異動 298 節）",
+      "metrics": [
+        {
+          "label": "教室重疊衝突格數（overlap cells）",
+          "unit": "格",
+          "before": 85,
+          "after": 0
+        },
+        {
+          "label": "異動課程節數（changes）",
+          "unit": "節",
+          "before": 0,
+          "after": 298
+        },
+        {
+          "label": "容量不足課程數（shortfalls，原配置未提供基準）",
+          "unit": "節",
+          "before": 7,
+          "after": 7
+        },
+        {
+          "label": "優化後總移動距離（原配置基準檔未附於 V71 壓縮包）",
+          "unit": "m",
+          "before": 3834.78,
+          "after": 3834.78
+        },
+        {
+          "label": "移動距離改善班級數（improved cohorts）",
+          "unit": "班",
+          "before": 0,
+          "after": 29
+        },
+        {
+          "label": "移動距離惡化班級數（worse cohorts）",
+          "unit": "班",
+          "before": 0,
+          "after": 0
+        }
+      ],
+      "frames": [
+        {
+          "day": "全週彙總",
+          "time": "權衡分析",
+          "before": "assets/tradeoff.png",
+          "after": "assets/queue_sensitivity.png",
+          "note": "【模型限制】V7.1 原始輸出未包含「星期／時段逐時校園人流熱力圖」圖層，故不製作假時間動畫。此處顯示 V7.1 實際產出之多目標權衡圖（左）與排隊敏感度分析圖（右），皆為模擬結果非實測。"
+        }
+      ]
+    },
+    {
+      "id": "V71_B",
+      "label": "V7.1 方案 B（異動 309 節）",
+      "metrics": [
+        {
+          "label": "教室重疊衝突格數（overlap cells）",
+          "unit": "格",
+          "before": 85,
+          "after": 0
+        },
+        {
+          "label": "異動課程節數（changes）",
+          "unit": "節",
+          "before": 0,
+          "after": 309
+        },
+        {
+          "label": "容量不足課程數（shortfalls，原配置未提供基準）",
+          "unit": "節",
+          "before": 7,
+          "after": 7
+        },
+        {
+          "label": "優化後總移動距離（原配置基準檔未附於 V71 壓縮包）",
+          "unit": "m",
+          "before": 3834.78,
+          "after": 3834.78
+        },
+        {
+          "label": "移動距離改善班級數（improved cohorts）",
+          "unit": "班",
+          "before": 0,
+          "after": 29
+        },
+        {
+          "label": "移動距離惡化班級數（worse cohorts）",
+          "unit": "班",
+          "before": 0,
+          "after": 0
+        }
+      ],
+      "frames": [
+        {
+          "day": "全週彙總",
+          "time": "權衡分析",
+          "before": "assets/tradeoff.png",
+          "after": "assets/queue_sensitivity.png",
+          "note": "【模型限制】V7.1 原始輸出未包含「星期／時段逐時校園人流熱力圖」圖層，故不製作假時間動畫。此處顯示 V7.1 實際產出之多目標權衡圖（左）與排隊敏感度分析圖（右），皆為模擬結果非實測。"
+        }
+      ]
+    },
+    {
+      "id": "V6",
+      "label": "V6 基準方案（含排隊敏感度模擬・異動 303 節）",
+      "metrics": [
+        {
+          "label": "平均排隊秒數（到達率 0.50）",
+          "unit": "秒",
+          "before": 32.69,
+          "after": 27.94
+        },
+        {
+          "label": "平均排隊秒數（到達率 0.75）",
+          "unit": "秒",
+          "before": 12.48,
+          "after": 8.4
+        },
+        {
+          "label": "平均排隊秒數（到達率 1.00）",
+          "unit": "秒",
+          "before": 5.1,
+          "after": 1.99
+        },
+        {
+          "label": "總排隊人秒數（到達率 0.50）",
+          "unit": "人·秒",
+          "before": 3373044.0,
+          "after": 2859958.0
+        },
+        {
+          "label": "總排隊人秒數（到達率 0.75）",
+          "unit": "人·秒",
+          "before": 1287915.0,
+          "after": 859297.0
+        },
+        {
+          "label": "總排隊人秒數（到達率 1.00）",
+          "unit": "人·秒",
+          "before": 525819.0,
+          "after": 204152.0
+        }
+      ],
+      "frames": [
+        {
+          "day": "全週彙總",
+          "time": "排隊敏感度",
+          "before": "assets/tradeoff.png",
+          "after": "assets/queue_sensitivity.png",
+          "note": "顯示 V5／V6 與原配置（original）在不同到達率（0.50 / 0.75 / 1.00）下的模擬排隊敏感度比較（非實測資料）。"
+        }
+      ]
+    },
+    {
+      "id": "V5",
+      "label": "V5 柏拉圖非支配方案（含排隊敏感度模擬・異動 333 節）",
+      "metrics": [
+        {
+          "label": "平均排隊秒數（到達率 0.50）",
+          "unit": "秒",
+          "before": 32.69,
+          "after": 27.3
+        },
+        {
+          "label": "平均排隊秒數（到達率 0.75）",
+          "unit": "秒",
+          "before": 12.48,
+          "after": 8.04
+        },
+        {
+          "label": "平均排隊秒數（到達率 1.00）",
+          "unit": "秒",
+          "before": 5.1,
+          "after": 1.68
+        },
+        {
+          "label": "總排隊人秒數（到達率 0.50）",
+          "unit": "人·秒",
+          "before": 3373044.0,
+          "after": 2793223.0
+        },
+        {
+          "label": "總排隊人秒數（到達率 0.75）",
+          "unit": "人·秒",
+          "before": 1287915.0,
+          "after": 822226.0
+        },
+        {
+          "label": "總排隊人秒數（到達率 1.00）",
+          "unit": "人·秒",
+          "before": 525819.0,
+          "after": 171526.0
+        }
+      ],
+      "frames": [
+        {
+          "day": "全週彙總",
+          "time": "排隊敏感度",
+          "before": "assets/tradeoff.png",
+          "after": "assets/queue_sensitivity.png",
+          "note": "顯示 V5 與原配置（original）在不同到達率（0.50 / 0.75 / 1.00）下的模擬排隊敏感度比較（非實測資料）。"
+        }
+      ]
+    }
+  ]
+}
